@@ -10,7 +10,7 @@ include = [
 
 [project]
 name = "yprov4ml"
-version = "4.0.0"
+version = "4.0.2"
 authors = [
   { name="Gabriele Padovani", email="gabriele.padovani@unitn.it" },
 ]
@@ -39,6 +39,7 @@ dependencies = [
     "zarr<3",
     "lxml",
     "rdflib<7",
+    "xarray",
 ]
 
 [project.optional-dependencies]

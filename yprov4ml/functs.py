@@ -41,7 +41,7 @@ def end_run(
         create_svg: Optional[bool] = False, 
         crate_ro_crate: Optional[bool] = False, 
         create_card : Optional[bool] = False, 
-    ):  
+    ) -> str:  
     if not PROV4ML_DATA.is_collecting: return
 
     filename = _generate_requirements(f"./{get_artifacts_dir()}") or _requirements_lookup(f"./{get_artifacts_dir()}")
@@ -70,6 +70,7 @@ def end_run(
 
     if create_card: 
         convert(PROV4ML_DATA.EXPERIMENT_DIR, PROV4ML_DATA.EXPERIMENT_DIR)
+    return path_graph
 
 def get_artifacts_dir(): 
     return PROV4ML_DATA.ARTIFACTS_DIR
