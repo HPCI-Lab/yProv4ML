@@ -364,7 +364,7 @@ def build_card(wf_name, fc_lines, metrics_dir, artifacts_dir):
             size = unwrap(ent.get(f"{YPROV_PREFIX}:fileSizeInBytes", ""))
             typ = ent.get("prov:type", "file")
             source = ent.get('dcterms:identifier', NF)
-            lines.append(f"  - `{ident}` — format: {typ}, size: {size} bytes, source: {source if source != "" else NF}")
+            lines.append(f"  - `{ident}` — format: {typ}, size: {size} bytes, source: {source if source != '' else NF}")
     else:
         lines.append(f"  - {NF}")
 
@@ -375,7 +375,7 @@ def build_card(wf_name, fc_lines, metrics_dir, artifacts_dir):
             typ = ent.get("prov:type", "file")
             size = unwrap(ent.get(f"{YPROV_PREFIX}:fileSizeInBytes", ""))
             source = ent.get('dcterms:identifier', NF)
-            lines.append(f"  - `{ident}` — type: {typ}, size: {size} bytes, location: {source if source != "" else NF}")
+            lines.append(f"  - `{ident}` — type: {typ}, size: {size} bytes, location: {source if source != '' else NF}")
     else:
         lines.append(f"  - {NF}")
 
