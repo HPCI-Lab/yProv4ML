@@ -533,8 +533,7 @@ def build_card(wf_name, fc_lines, metrics_dir, artifacts_dir):
     return "\n".join(lines)
 
 
-
-def convert(json_file : str, output_dir : str):
+def create_workflow_card(json_file : str, output_dir : str):
     json_file = Path(json_file)
     output_dir = Path(output_dir)
     output_dir.mkdir(exist_ok=True)
@@ -568,6 +567,7 @@ def convert(json_file : str, output_dir : str):
     out_path = os.path.join(output_dir, f"card_{wf_name}.md")
     with open(out_path, "w") as f:
         f.write(card)
+    return out_path
 
 
 if __name__ == "__main__":

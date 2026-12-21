@@ -4,7 +4,7 @@ from typing import Optional, Union, Tuple
 from yprov4ml.constants import PROV4ML_DATA
 from yprov4ml.utils import flops_utils
 from yprov4ml.provenance.provenance_graph import create_prov_document, create_rocrate_in_dir, save_prov_file
-from yprov4ml.prov2card import convert
+from yprov4ml.prov2card import create_workflow_card
 from yprov4ml.utils.file_utils import _requirements_lookup, _generate_requirements
 from yprov4ml.datamodel.compressor_type import CompressorType
 
@@ -63,14 +63,17 @@ def end_run(
         os.makedirs(PROV4ML_DATA.EXPERIMENT_DIR, exist_ok=True)
     
     path_graph = os.path.join(PROV4ML_DATA.EXPERIMENT_DIR, graph_filename)
-    save_prov_file(doc, path_graph, create_graph, create_svg)
+    dot_path, svg_path = save_prov_file(doc, path_graph, create_graph, create_svg)
 
+    crate_path = None
     if crate_ro_crate: 
-        create_rocrate_in_dir(PROV4ML_DATA.EXPERIMENT_DIR)
+        crate_path = create_rocrate_in_dir(PROV4ML_DATA.EXPERIMENT_DIR)
 
+    card_path = None
     if create_card: 
-        convert(PROV4ML_DATA.EXPERIMENT_DIR, PROV4ML_DATA.EXPERIMENT_DIR)
-    return path_graph
+        card_path = create_workflow_card(PROV4ML_DATA.EXPERIMENT_DIR, PROV4ML_DATA.EXPERIMENT_DIR)
+
+    return path_graph, dot_path, svg_path, crate_path, card_path
 
 def get_artifacts_dir(): 
     return PROV4ML_DATA.ARTIFACTS_DIR

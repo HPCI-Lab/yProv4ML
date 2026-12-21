@@ -80,7 +80,6 @@ def create_prov_document() -> prov.ProvDocument:
     
     return doc
 
-
 def save_prov_file(
         doc : prov.ProvDocument,
         prov_file : str,
@@ -111,18 +110,20 @@ def save_prov_file(
     if create_svg and not create_graph:
         raise ValueError("Cannot create SVG without creating the graph.")
 
+    dot_filename = None
     if create_graph:
         dot_filename = os.path.basename(prov_file).replace(".json", ".dot")
         path_dot = os.path.join(PROV4ML_DATA.EXPERIMENT_DIR, dot_filename)
         with open(path_dot, 'w') as prov_dot:
             prov_dot.write(custom_prov_to_dot(doc).to_string())
 
+    svg_filename = None
     if create_svg:
         svg_filename = os.path.basename(prov_file).replace(".json", ".svg")
         path_svg = os.path.join(PROV4ML_DATA.EXPERIMENT_DIR, svg_filename)
         os.system(f"dot -Tsvg {path_dot} > {path_svg}")
 
-
+    return dot_filename, svg_filename
 
 def get_properties_from_file(file : str):
     if file.endswith(".dot"): 
@@ -167,6 +168,7 @@ def get_properties_from_file(file : str):
         }
 
 def create_rocrate_in_dir(directory): 
+    crate_path = f"{directory}.zip"
     crate = ROCrate()
 
     for (d, _, fs) in os.walk(directory): 
@@ -179,4 +181,5 @@ def create_rocrate_in_dir(directory):
                 crate.add_file(file_path, dest_path=file_path, properties=property)
 
     # crate.write("exp_crate")
-    crate.write_zip(f"{directory}.zip")
+    crate.write_zip(crate_path)
+    return crate_path
