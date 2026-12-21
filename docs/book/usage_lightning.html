@@ -158,11 +158,10 @@
     y_hat = self(x)
     loss = self.loss(y_hat, y)
     yprov4ml.log_metric(&quot;MSE_train&quot;, loss.item(), is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
-    yprov4ml.log_flops_per_batch(&quot;train_flops&quot;, self, batch, is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
     return loss
 </code></pre>
 <hr style="border: 2px solid #009B77; margin: 20px 0;">
-<p>This will log the mean squared error and the number of flops per batch for each the training step.</p>
+<p>This will log the mean squared error for each training step.</p>
 <p>Alternatively, the <code>on_train_epoch_end</code> method can be overridden to log information at the end of each epoch.</p>
 <div style="display: flex; align-items: center; margin: 20px 0;">
     <hr style="flex-grow: 0.05; border: 2px solid #009B77; margin: 0;">

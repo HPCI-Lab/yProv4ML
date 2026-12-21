@@ -9,7 +9,7 @@ from pathlib import Path
 from torch.utils.data import DataLoader, Subset, Dataset, RandomSampler
 from typing import Any, Optional, Union
 
-from yprov4ml.utils import flops_utils, time_utils, funcs
+from yprov4ml.utils import time_utils, funcs
 from yprov4ml.constants import PROV4ML_DATA
 
 def log_metric(key: str, value: float, is_input_to: Optional[str] = None, step: int = 0, is_output_to: Optional[str] = None, timestamp : Optional[int] = None) -> None:
@@ -101,12 +101,6 @@ def log_model(
         d = _get_model_layers_description(model_name, model)
         e.add_attributes(d)
     
-def log_flops_per_epoch(label: str, model: Any, dataset: Any, is_input_to : Optional[str] = None, is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', step: int = 0) -> None:
-    return log_metric(label, flops_utils.get_flops_per_epoch(model, dataset), is_input_to=is_input_to, is_output_to=is_output_to, step=step)
-
-def log_flops_per_batch(label: str, model: Any, batch: Any, is_input_to : Optional[str] = None, is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', step: int = 0) -> None:
-    return log_metric(label, flops_utils.get_flops_per_batch(model, batch), is_input_to=is_input_to, is_output_to=is_output_to, step=step)
-
 def log_system_metrics(is_input_to : Optional[str] = None, is_output_to: Optional[str] = None, step: int = 0) -> None:
     data = PROV4ML_DATA.tracker.checkpoint()
     is_output_to = is_output_to or data["hardware_access_mode"]

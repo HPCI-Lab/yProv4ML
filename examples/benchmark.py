@@ -87,8 +87,7 @@ def run(mode):
                 yprov4ml.log_metric("MSE", loss.item(), is_output_to="Training", step=epoch)
             if "SYSTEM" in mode:
                 yprov4ml.log_system_metrics(is_output_to="Training", step=epoch)
-            # yprov4ml.log_flops_per_batch("test", mnist_model, (x, y), "Training", step=epoch)
-        # save incremental model versions
+            # save incremental model versions
         if mode != "WITHOUT":
             yprov4ml.save_model_version("mnist_model_version", mnist_model, is_output_to="Training", step=epoch)
     if mode != "WITHOUT": 

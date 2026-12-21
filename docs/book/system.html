@@ -179,46 +179,6 @@ The information logged is related to the time between the last call to the funct
 <tr><td style="text-align: left"><code>gpu_memory_power</code></td><td style="text-align: left">Power consumed by the GPU VRAM module</td><td style="text-align: left">Watts (W)</td></tr>
 <tr><td style="text-align: left"><code>gpu_temperature_c</code></td><td style="text-align: left">Temperature of the GPU core</td><td style="text-align: left">Degrees Celsius (°C)</td></tr>
 </tbody></table>
-</div>
-<h1 id="flops-per-epoch"><a class="header" href="#flops-per-epoch">FLOPs per Epoch</a></h1>
-<p>The log_flops_per_epoch function logs the number of floating-point operations (FLOPs) performed per epoch for a given model and dataset. </p>
-<pre><code class="language-python">yprov4ml.log_flops_per_epoch(
-    label: str, 
-    model: Union[torch.nn.Module, Any],
-    dataset: Union[torch.utils.data.Dataset, torch.utils.data.DataLoader, torch.utils.data.Subset], 
-    is_input_to: Optional[str] = None, 
-    is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', 
-    step: int = 0
-):
-</code></pre>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Label of the FLOPs</td></tr>
-<tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Union[torch.nn.Module, Any]</code></td><td style="text-align: left"><strong>Required</strong>. Model used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>dataset</code></td><td style="text-align: left"><code>Dataset \| DataLoader \| Subset</code></td><td style="text-align: left"><strong>Required</strong>. Dataset used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that consumes the metric</td></tr>
-<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Producer of the metric (default <code>fvcore.nn.FlopCountAnalysis</code>)</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the metric (default 0)</td></tr>
-</tbody></table>
-</div>
-<h1 id="flops-per-batch"><a class="header" href="#flops-per-batch">FLOPs per Batch</a></h1>
-<p>The log_flops_per_batch function logs the number of floating-point operations (FLOPs) performed per batch for a given model and batch of data. </p>
-<pre><code class="language-python">yprov4ml.log_flops_per_batch(
-    label: str, 
-    model: Union[torch.nn.Module, Any],
-    batch: Any, 
-    is_input_to: Optional[str] = None, 
-    is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', 
-    step: int = 0, 
-):
-</code></pre>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Label of the FLOPs</td></tr>
-<tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Union[torch.nn.Module, Any]</code></td><td style="text-align: left"><strong>Required</strong>. Model used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>batch</code></td><td style="text-align: left"><code>Any</code></td><td style="text-align: left"><strong>Required</strong>. Batch of data used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that consumes the metric</td></tr>
-<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Producer of the metric (default <code>fvcore.nn.FlopCountAnalysis</code>)</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the metric (default 0)</td></tr>
-</tbody></table>
 </div><div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
     <a href="custom_metrics.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>

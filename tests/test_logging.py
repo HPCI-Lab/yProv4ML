@@ -250,17 +250,6 @@ class TestLoggingFunctions:
         # just ensure end_run completes with source code collection enabled
         assert experiment_dir(prov_run).is_dir()
 
-    def test_log_flops(self, prov_run):
-        model = nn.Linear(4, 2)
-        batch = (torch.randn(2, 4), torch.randint(0, 2, (2,)))
-        yprov4ml.log_flops_per_batch("flops_batch", model, batch, is_output_to="Training")
-        ds = TensorDataset(torch.randn(4, 4), torch.randint(0, 2, (4,)))
-        yprov4ml.log_flops_per_epoch("flops_epoch", model, ds, is_output_to="Training")
-        yprov4ml.end_run()
-        doc, _ = _load_prov_json(prov_run)
-        assert any("flops" in name for name in doc["entity"])
-
-
 class TestGetters:
     def test_list_and_get_functions(self, prov_run):
         yprov4ml.log_param("lr", 0.01, is_input_to="cfg", is_output_to="Training")

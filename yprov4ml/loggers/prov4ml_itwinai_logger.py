@@ -36,7 +36,7 @@ class ProvMLItwinAILogger(Logger):
 
     #: Supported kinds in the ``log`` method
     supported_kinds: Tuple[str] = (
-        'metric', 'flops_pb', 'flops_pe', 'system', 
+        'metric', 'system', 
         'execution_time', 'model', 'best_model',
         'torch')
 
@@ -139,16 +139,6 @@ class ProvMLItwinAILogger(Logger):
 
         if kind == "metric":
             log_metric(key=identifier, value=item, is_output_to=context, step=step)
-        elif kind == "flops_pb":
-            model, batch = item
-            log_flops_per_batch(
-                identifier, model=model,
-                batch=batch, is_output_to=context, step=step)
-        elif kind == "flops_pe":
-            model, dataset = item
-            log_flops_per_epoch(
-                identifier, model=model,
-                dataset=dataset, is_output_to=context, step=step)
         elif kind == "system":
             log_system_metrics(is_output_to=context, step=step)
         elif kind == "execution_time":

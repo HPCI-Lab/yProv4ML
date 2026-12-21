@@ -5,10 +5,7 @@ from torchvision.datasets import MNIST
 from torchvision import transforms
 from torch.utils.data import DataLoader, Subset
 from tqdm import tqdm
-import sys
-sys.path.append("yprov4ml")
 import yprov4ml
-import yprov4dv
 
 PATH_DATASETS = "./data"
 BATCH_SIZE = 8

@@ -2,7 +2,6 @@ import os
 from typing import Optional, Union, Tuple
 
 from yprov4ml.constants import PROV4ML_DATA
-from yprov4ml.utils import flops_utils
 from yprov4ml.provenance.provenance_graph import create_prov_document, create_rocrate_in_dir, save_prov_file
 from yprov4ml.prov2card import create_workflow_card
 from yprov4ml.utils.file_utils import _requirements_lookup, _generate_requirements
@@ -32,8 +31,6 @@ def start_run(
         use_compressor=use_compressor,
         use_run_id=use_run_id,
     )
-
-    flops_utils._init_flops_counters()
 
 def end_run(
         create_graph: Optional[bool] = False,

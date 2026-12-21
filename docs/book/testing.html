@@ -151,12 +151,12 @@
 <pre><code class="language-bash"># from the repository root
 python -m pytest tests/ -v
 </code></pre>
-<p>The suite expects the project dependencies to be installed (see <a href="./installation.html">Installation</a>). Note that <code>fvcore</code> is currently incompatible with torch &gt;= 2.6, so the tests are known to pass with <code>torch==2.5.1</code> / <code>torchvision==0.20.1</code> on Python 3.12.</p>
+<p>The suite expects the project dependencies to be installed (see <a href="./installation.html">Installation</a>).</p>
 <h2 id="what-is-covered"><a class="header" href="#what-is-covered">What is covered</a></h2>
 <p>The tests live in the <code>tests/</code> directory and are organized by module:</p>
 <div class="table-wrapper"><table><thead><tr><th>File</th><th>Coverage</th></tr></thead><tbody>
 <tr><td><code>test_datamodel.py</code></td><td><code>MetricInfo</code> (csv/netCDF/zarr export, append, separators), <code>ArtifactInfo</code>, compressor strings, <code>get_file_type</code>, <code>get_source_from_kind</code></td></tr>
-<tr><td><code>test_logging.py</code></td><td><code>start_run</code>/<code>end_run</code> lifecycle, <code>log_param</code>/<code>log_metric</code>/<code>log_artifact</code>/<code>log_model</code>/<code>log_dataset</code>/<code>log_system_metrics</code>/<code>log_execution_command</code>/<code>log_source_code</code>/<code>log_flops_*</code>, csv/netCDF/zarr metric files, periodic flushing, non-collecting ranks, getters round-trip</td></tr>
+<tr><td><code>test_logging.py</code></td><td><code>start_run</code>/<code>end_run</code> lifecycle, <code>log_param</code>/<code>log_metric</code>/<code>log_artifact</code>/<code>log_model</code>/<code>log_dataset</code>/<code>log_system_metrics</code>/<code>log_execution_command</code>/<code>log_source_code</code>, csv/netCDF/zarr metric files, periodic flushing, non-collecting ranks, getters round-trip</td></tr>
 <tr><td><code>test_wrappers.py</code></td><td><code>ProvenanceTrackedFunction</code>, <code>ProvenanceTrackedModel</code>, <code>WeightDistributionTrackedModel</code>, <code>IndexedDatasetWrapper</code></td></tr>
 <tr><td><code>test_provenance.py</code></td><td>prov→DOT/SVG conversion, RO-Crate zip export, metric statistics extraction, end-to-end <code>end_run</code> outputs</td></tr>
 <tr><td><code>test_itwinai_logger.py</code></td><td><code>ProvMLItwinAILogger</code> log-frequency and worker filtering, all <code>kind</code> values</td></tr>

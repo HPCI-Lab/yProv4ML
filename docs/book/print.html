@@ -3911,46 +3911,6 @@ The information logged is related to the time between the last call to the funct
 <tr><td style="text-align: left"><code>gpu_memory_power</code></td><td style="text-align: left">Power consumed by the GPU VRAM module</td><td style="text-align: left">Watts (W)</td></tr>
 <tr><td style="text-align: left"><code>gpu_temperature_c</code></td><td style="text-align: left">Temperature of the GPU core</td><td style="text-align: left">Degrees Celsius (°C)</td></tr>
 </tbody></table>
-</div>
-<h1 id="flops-per-epoch"><a class="header" href="#flops-per-epoch">FLOPs per Epoch</a></h1>
-<p>The log_flops_per_epoch function logs the number of floating-point operations (FLOPs) performed per epoch for a given model and dataset. </p>
-<pre><code class="language-python">yprov4ml.log_flops_per_epoch(
-    label: str, 
-    model: Union[torch.nn.Module, Any],
-    dataset: Union[torch.utils.data.Dataset, torch.utils.data.DataLoader, torch.utils.data.Subset], 
-    is_input_to: Optional[str] = None, 
-    is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', 
-    step: int = 0
-):
-</code></pre>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Label of the FLOPs</td></tr>
-<tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Union[torch.nn.Module, Any]</code></td><td style="text-align: left"><strong>Required</strong>. Model used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>dataset</code></td><td style="text-align: left"><code>Dataset \| DataLoader \| Subset</code></td><td style="text-align: left"><strong>Required</strong>. Dataset used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that consumes the metric</td></tr>
-<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Producer of the metric (default <code>fvcore.nn.FlopCountAnalysis</code>)</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the metric (default 0)</td></tr>
-</tbody></table>
-</div>
-<h1 id="flops-per-batch"><a class="header" href="#flops-per-batch">FLOPs per Batch</a></h1>
-<p>The log_flops_per_batch function logs the number of floating-point operations (FLOPs) performed per batch for a given model and batch of data. </p>
-<pre><code class="language-python">yprov4ml.log_flops_per_batch(
-    label: str, 
-    model: Union[torch.nn.Module, Any],
-    batch: Any, 
-    is_input_to: Optional[str] = None, 
-    is_output_to: Optional[str] = 'fvcore.nn.FlopCountAnalysis', 
-    step: int = 0, 
-):
-</code></pre>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Label of the FLOPs</td></tr>
-<tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Union[torch.nn.Module, Any]</code></td><td style="text-align: left"><strong>Required</strong>. Model used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>batch</code></td><td style="text-align: left"><code>Any</code></td><td style="text-align: left"><strong>Required</strong>. Batch of data used for the FLOPs calculation</td></tr>
-<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that consumes the metric</td></tr>
-<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Producer of the metric (default <code>fvcore.nn.FlopCountAnalysis</code>)</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the metric (default 0)</td></tr>
-</tbody></table>
 </div><div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
     <a href="custom_metrics.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
@@ -4239,11 +4199,10 @@ yprov4ml.end_run(create_graph=True, create_svg=True, crate_ro_crate=True)
     y_hat = self(x)
     loss = self.loss(y_hat, y)
     yprov4ml.log_metric(&quot;MSE_train&quot;, loss.item(), is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
-    yprov4ml.log_flops_per_batch(&quot;train_flops&quot;, self, batch, is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
     return loss
 </code></pre>
 <hr style="border: 2px solid #009B77; margin: 20px 0;">
-<p>This will log the mean squared error and the number of flops per batch for each the training step.</p>
+<p>This will log the mean squared error for each training step.</p>
 <p>Alternatively, the <code>on_train_epoch_end</code> method can be overridden to log information at the end of each epoch.</p>
 <div style="display: flex; align-items: center; margin: 20px 0;">
     <hr style="flex-grow: 0.05; border: 2px solid #009B77; margin: 0;">
@@ -4455,12 +4414,12 @@ yprov4ml.end_run(create_graph=True, create_svg=True)
 <pre><code class="language-bash"># from the repository root
 python -m pytest tests/ -v
 </code></pre>
-<p>The suite expects the project dependencies to be installed (see <a href="./installation.html">Installation</a>). Note that <code>fvcore</code> is currently incompatible with torch &gt;= 2.6, so the tests are known to pass with <code>torch==2.5.1</code> / <code>torchvision==0.20.1</code> on Python 3.12.</p>
+<p>The suite expects the project dependencies to be installed (see <a href="./installation.html">Installation</a>).</p>
 <h2 id="what-is-covered"><a class="header" href="#what-is-covered">What is covered</a></h2>
 <p>The tests live in the <code>tests/</code> directory and are organized by module:</p>
 <div class="table-wrapper"><table><thead><tr><th>File</th><th>Coverage</th></tr></thead><tbody>
 <tr><td><code>test_datamodel.py</code></td><td><code>MetricInfo</code> (csv/netCDF/zarr export, append, separators), <code>ArtifactInfo</code>, compressor strings, <code>get_file_type</code>, <code>get_source_from_kind</code></td></tr>
-<tr><td><code>test_logging.py</code></td><td><code>start_run</code>/<code>end_run</code> lifecycle, <code>log_param</code>/<code>log_metric</code>/<code>log_artifact</code>/<code>log_model</code>/<code>log_dataset</code>/<code>log_system_metrics</code>/<code>log_execution_command</code>/<code>log_source_code</code>/<code>log_flops_*</code>, csv/netCDF/zarr metric files, periodic flushing, non-collecting ranks, getters round-trip</td></tr>
+<tr><td><code>test_logging.py</code></td><td><code>start_run</code>/<code>end_run</code> lifecycle, <code>log_param</code>/<code>log_metric</code>/<code>log_artifact</code>/<code>log_model</code>/<code>log_dataset</code>/<code>log_system_metrics</code>/<code>log_execution_command</code>/<code>log_source_code</code>, csv/netCDF/zarr metric files, periodic flushing, non-collecting ranks, getters round-trip</td></tr>
 <tr><td><code>test_wrappers.py</code></td><td><code>ProvenanceTrackedFunction</code>, <code>ProvenanceTrackedModel</code>, <code>WeightDistributionTrackedModel</code>, <code>IndexedDatasetWrapper</code></td></tr>
 <tr><td><code>test_provenance.py</code></td><td>prov→DOT/SVG conversion, RO-Crate zip export, metric statistics extraction, end-to-end <code>end_run</code> outputs</td></tr>
 <tr><td><code>test_itwinai_logger.py</code></td><td><code>ProvMLItwinAILogger</code> log-frequency and worker filtering, all <code>kind</code> values</td></tr>

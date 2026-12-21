@@ -6,8 +6,6 @@ import xarray as xr
 from yprov4ml.datamodel.artifact_data import ArtifactInfo
 from yprov4ml.datamodel.attribute_type import (
     KIND_EXECUTION_TIME,
-    KIND_FLOPS_PER_BATCH,
-    KIND_FLOPS_PER_EPOCH,
     KIND_METRIC,
     KIND_MODEL_VERSION,
     KIND_PARAMETER,
@@ -136,8 +134,6 @@ class TestGetSourceFromKind:
     def test_sources(self):
         assert KIND_METRIC == 'metric'
         assert get_source_from_kind(KIND_METRIC) == "custom_metric"
-        assert get_source_from_kind(KIND_FLOPS_PER_BATCH) == "fvcore.nn.FlopCountAnalysis"
-        assert get_source_from_kind(KIND_FLOPS_PER_EPOCH) == "fvcore.nn.FlopCountAnalysis"
         assert get_source_from_kind(KIND_SYSTEM_METRIC) in {"pyamdgpuinfo", "apple_gpu"}
         assert get_source_from_kind(KIND_EXECUTION_TIME) == "std.time"
         assert get_source_from_kind(KIND_MODEL_VERSION) == "torch"

@@ -23,7 +23,6 @@ classifiers = [
 ]
 license = {file = "LICENSE"}
 dependencies = [
-    "fvcore",
     "lightning",
     "netCDF4",
     "numpy",

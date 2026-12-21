@@ -2,8 +2,6 @@ import sys
 
 # Logging item kinds are plain strings
 KIND_METRIC = 'metric'
-KIND_FLOPS_PER_BATCH = 'flops_pb'
-KIND_FLOPS_PER_EPOCH = 'flops_pe'
 KIND_SYSTEM_METRIC = 'system'
 KIND_EXECUTION_TIME = 'execution_time'
 KIND_MODEL_VERSION = 'model_version'
@@ -27,8 +25,6 @@ def get_source_from_kind(kind: str) -> str:
     """
     if kind == KIND_METRIC or kind is None:
         return 'custom_metric'
-    elif kind == KIND_FLOPS_PER_BATCH or kind == KIND_FLOPS_PER_EPOCH:
-        return 'fvcore.nn.FlopCountAnalysis'
     elif kind == KIND_SYSTEM_METRIC:
         if sys.platform != 'darwin':
             return 'pyamdgpuinfo'
