@@ -138,30 +138,30 @@ class ProvMLItwinAILogger(Logger):
             return
 
         if kind == "metric":
-            log_metric(key=identifier, value=item, context=context, step=step)
+            log_metric(key=identifier, value=item, is_output_to=context, step=step)
         elif kind == "flops_pb":
             model, batch = item
             log_flops_per_batch(
                 identifier, model=model,
-                batch=batch, context=context, step=step)
+                batch=batch, is_output_to=context, step=step)
         elif kind == "flops_pe":
             model, dataset = item
             log_flops_per_epoch(
                 identifier, model=model,
-                dataset=dataset, context=context, step=step)
+                dataset=dataset, is_output_to=context, step=step)
         elif kind == "system":
-            log_system_metrics(context=context, step=step)
+            log_system_metrics(is_output_to=context, step=step)
         elif kind == "execution_time":
             log_current_execution_time(
-                label=identifier, context=context, step=step)
+                label=identifier, is_output_to=context, step=step)
         elif kind == 'model':
             save_model_version(
-                model=item, model_name=identifier, context=context, step=step)
+                model_name=identifier, model=item, is_output_to=context, step=step)
         elif kind == 'best_model':
-            log_model(model=item, model_name=identifier, log_model_info=True, log_model_layers = False, is_input = False)
+            log_model(model_name=identifier, model=item, log_model_info=True, log_model_layers=False, is_output_to=context)
         elif kind == 'torch':
             from torch.utils.data import DataLoader
             if isinstance(item, DataLoader):
-                log_dataset(dataset=item, dataset_label=identifier)
+                log_dataset(dataset_label=identifier, dataset=item)
             else:
                 log_param(key=identifier, value=item)

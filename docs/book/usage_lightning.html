@@ -84,7 +84,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">4.</strong> Provenance Graph</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">5.</strong> Logging</a></li><li class="chapter-item expanded "><a href="prov_collection.html"><strong aria-hidden="true">6.</strong> Prov Collection</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="carbon.html"><strong aria-hidden="true">7.1.</strong> Carbon Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li><li class="chapter-item expanded "><a href="registering_metrics.html"><strong aria-hidden="true">7.4.</strong> Registering Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_viewer.html"><strong aria-hidden="true">9.</strong> Provenance Viewer</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">10.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">11.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">11.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html" class="active"><strong aria-hidden="true">11.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">11.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="prov_getters_example.html"><strong aria-hidden="true">11.4.</strong> Viewing Data</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">11.5.</strong> Reproducible Example</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="ontology.html"><strong aria-hidden="true">4.</strong> Ontology</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">5.</strong> Provenance Graphs and Cards</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">6.</strong> Logging</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="custom_metrics.html"><strong aria-hidden="true">7.1.</strong> Custom Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">9.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">10.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">10.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html" class="active"><strong aria-hidden="true">10.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">10.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">10.4.</strong> Reproducible Example</a></li></ol></li><li class="chapter-item expanded "><a href="testing.html"><strong aria-hidden="true">11.</strong> Testing</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
         </nav>
@@ -157,8 +157,8 @@
     x, y = batch
     y_hat = self(x)
     loss = self.loss(y_hat, y)
-    prov4ml.log_metric(&quot;MSE_train&quot;, loss, prov4ml.Context.TRAINING, step=self.current_epoch)
-    prov4ml.log_flops_per_batch(&quot;train_flops&quot;, self, batch, prov4ml.Context.TRAINING,step=self.current_epoch)
+    yprov4ml.log_metric(&quot;MSE_train&quot;, loss.item(), is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
+    yprov4ml.log_flops_per_batch(&quot;train_flops&quot;, self, batch, is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
     return loss
 </code></pre>
 <hr style="border: 2px solid #009B77; margin: 20px 0;">
@@ -169,12 +169,110 @@
     <span style="background: white; padding: 0 10px; font-weight: bold; color: #009B77;">Example:</span>
     <hr style="flex-grow: 1; border: 2px solid #009B77; margin: 0;">
 </div>
-<pre><code class="language-python">def on_train_epoch_end(self) -&gt; None:
-    prov4ml.log_metric(&quot;epoch&quot;, self.current_epoch, prov4ml.Context.TRAINING, step=self.current_epoch)
-    prov4ml.save_model_version(self, f&quot;model_version_{self.current_epoch}&quot;, prov4ml.Context.TRAINING, step=self.current_epoch)
-    prov4ml.log_system_metrics(prov4ml.Context.TRAINING,step=self.current_epoch)
-    prov4ml.log_carbon_metrics(prov4ml.Context.TRAINING,step=self.current_epoch)
-    prov4ml.log_current_execution_time(&quot;train_epoch_time&quot;, prov4ml.Context.TRAINING, self.current_epoch)
+<pre><code class="language-python">import lightning as L
+from lightning.pytorch import LightningModule
+import torch
+import torch.nn.functional as F
+from torchvision.datasets import MNIST
+from torchvision import transforms
+from torch.utils.data import DataLoader, Subset
+import yprov4ml
+from yprov4ml import yProvMLLogger
+
+PATH_DATASETS = &quot;./data&quot;
+BATCH_SIZE = 64
+EPOCHS = 2
+
+class MNISTModel(LightningModule):
+    def __init__(self):
+        super().__init__()
+        self.model = torch.nn.Sequential(
+            torch.nn.Linear(28 * 28, 10), 
+        )
+
+    def forward(self, x):
+        return self.model(x.view(x.size(0), -1))
+
+    def training_step(self, batch, _):
+        x, y = batch
+        loss = F.cross_entropy(self(x), y)
+        # Log the training loss through the yProvMLLogger automatically
+        # In this case is_input_to/is_output_to are set by the logger. 
+        # For finer control, 
+        # use the standard yprov4ml.log_metric() call
+        self.log(&quot;MSE_train&quot;, loss.item(), on_step=True, on_epoch=False, prog_bar=True, sync_dist=True)
+        return loss
+    
+    def validation_step(self, batch, _):
+        x, y = batch
+        loss = F.cross_entropy(self(x), y)
+        # Log the validation loss through the yProvMLLogger automatically
+        self.log(&quot;MSE_val&quot;, loss)
+        return loss
+    
+    def test_step(self, batch, _):
+        x, y = batch
+        loss = F.cross_entropy(self(x), y)
+        # Log the testing loss through the yProvMLLogger automatically
+        self.log(&quot;MSE_test&quot;,loss)
+        return loss
+    
+    def on_train_epoch_end(self) -&gt; None:
+        # All standard prov4ml directives work the same way as before, 
+        # the whole context is set up by the logger.
+        yprov4ml.log_metric(&quot;epoch&quot;, self.current_epoch, is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
+        yprov4ml.save_model_version(f&quot;model_version_{self.current_epoch}&quot;, self, is_output_to=&quot;Training_0&quot;, step=self.current_epoch)
+        yprov4ml.log_system_metrics(is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
+        yprov4ml.log_current_execution_time(&quot;train_epoch_time&quot;, is_input_to=&quot;Training_0&quot;, step=self.current_epoch)
+
+    def configure_optimizers(self):
+        optim = torch.optim.Adam(self.parameters(), lr=0.0002)
+        yprov4ml.log_param(&quot;optimizer&quot;, optim)
+        return optim
+
+
+mnist_model = MNISTModel()
+
+tform = transforms.Compose([
+    transforms.RandomRotation(10), 
+    transforms.RandomHorizontalFlip(),
+    transforms.RandomVerticalFlip(),
+    transforms.ToTensor()
+])
+# Log the dataset transformation as one-time parameter
+# This works even when not calling start_run(), 
+# as long as a yProvMLLogger is added to the training
+yprov4ml.log_param(&quot;dataset_transformation&quot;, tform)
+
+train_ds = MNIST(PATH_DATASETS, train=True, download=True, transform=tform)
+val_ds = Subset(train_ds, range(BATCH_SIZE * 1))
+train_ds = Subset(train_ds, range(BATCH_SIZE * 10))
+train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE)
+val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE)
+
+yprov4ml.log_dataset(&quot;train_dataset&quot;, train_loader)
+yprov4ml.log_dataset(&quot;val_dataset&quot;, val_loader)
+
+trainer = L.Trainer(
+    accelerator=&quot;cuda&quot;,
+    devices=1,
+    max_epochs=EPOCHS,
+    # The logger has to be added to the corresponding parameter in pytorch lightning
+    logger=[yProvMLLogger()],
+    enable_checkpointing=False, 
+    log_every_n_steps=1
+)
+
+trainer.fit(mnist_model, train_loader, val_dataloaders=val_loader)
+yprov4ml.log_model(&quot;model_version_final&quot;, mnist_model)
+
+test_ds = MNIST(PATH_DATASETS, train=False, download=True, transform=tform)
+test_ds = Subset(test_ds, range(BATCH_SIZE * 2))
+test_loader = DataLoader(test_ds, batch_size=BATCH_SIZE)
+
+yprov4ml.log_dataset(&quot;test_dataset&quot;, test_loader)
+
+result = trainer.test(mnist_model, test_loader)
 </code></pre>
 <hr style="border: 2px solid #009B77; margin: 20px 0;">
 <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
@@ -182,6 +280,29 @@
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
     <a href="usage_itwinAI_logger.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">Next →</a>
 </div>
+<h1 id="example-of-usage-with-pytorch-lightning-logger"><a class="header" href="#example-of-usage-with-pytorch-lightning-logger">Example of usage with PyTorch Lightning Logger</a></h1>
+<p>When integrating with lightning, a much easier way to produce the provenance graph is through the <code>yProvMLLogger</code>, optionally paired with <code>yProvMLCallback</code> (which logs models, datasets and checkpoints).</p>
+<div style="display: flex; align-items: center; margin: 20px 0;">
+    <hr style="flex-grow: 0.05; border: 2px solid #009B77; margin: 0;">
+    <span style="background: white; padding: 0 10px; font-weight: bold; color: #009B77;">Example:</span>
+    <hr style="flex-grow: 1; border: 2px solid #009B77; margin: 0;">
+</div>
+<pre><code class="language-python">from yprov4ml import yProvMLLogger, yProvMLCallback
+
+trainer = L.Trainer(
+    accelerator=&quot;cuda&quot;,
+    devices=1,
+    max_epochs=EPOCHS,
+    enable_checkpointing=False, 
+    log_every_n_steps=1, 
+    logger=[yProvMLLogger()],
+    callbacks=[yProvMLCallback()],
+)
+</code></pre>
+<hr style="border: 2px solid #009B77; margin: 20px 0;">
+<p>When logging in such a way, there is no need to call the start_run and end_run directives, and everything will be logged automatically. 
+If necessary, it's still possible to call all yprov4ml directives, such as log_param and log_metrics, and the data will be saved in the current execution directory. </p>
+
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
@@ -211,22 +332,6 @@
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

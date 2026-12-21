@@ -27,8 +27,7 @@ def run(mode):
             provenance_save_dir="prov",
             save_after_n_logs=1000,
             collect_all_processes=False, 
-            disable_codecarbon=False if "CARBON" in mode else True, 
-            metrics_file_type=yprov4ml.MetricsType.CSV, 
+            metrics_file_type="csv", 
         )
 
     class MNISTModel(nn.Module):
@@ -60,7 +59,7 @@ def run(mode):
     # train_ds = Subset(train_ds, range(BATCH_SIZE*5))
     train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True)
     if mode != "WITHOUT": 
-        yprov4ml.log_dataset("train_dataset", train_loader, context="Training")
+        yprov4ml.log_dataset("train_dataset", train_loader, is_input_to="Training")
 
     optim = torch.optim.Adam(mnist_model.parameters(), lr=0.001)
     if mode != "WITHOUT": 
@@ -68,7 +67,7 @@ def run(mode):
 
     loss_fn = nn.MSELoss().to(DEVICE)
     if mode != "WITHOUT": 
-        loss_fn = yprov4ml.ProvenanceTrackedFunction(loss_fn, context="Training")
+        loss_fn = yprov4ml.ProvenanceTrackedFunction(loss_fn, is_input_to="Training")
 
     losses = []
     for epoch in range(EPOCHS):
@@ -83,15 +82,15 @@ def run(mode):
             optim.step()
             losses.append(loss.item())
         
-            # log system and carbon metrics (once per epoch), as well as the execution time
-            if "METRIC" in mode: 
-                yprov4ml.log_metric("MSE", loss.item(), context="Training", step=epoch)
-            if "SYSTEM" in mode: 
-                yprov4ml.log_system_metrics("Training", step=epoch)
+            # log system metrics (once per epoch), as well as the execution time
+            if "METRIC" in mode:
+                yprov4ml.log_metric("MSE", loss.item(), is_output_to="Training", step=epoch)
+            if "SYSTEM" in mode:
+                yprov4ml.log_system_metrics(is_output_to="Training", step=epoch)
             # yprov4ml.log_flops_per_batch("test", mnist_model, (x, y), "Training", step=epoch)
         # save incremental model versions
-        if mode != "WITHOUT": 
-            yprov4ml.save_model_version(f"mnist_model_version", mnist_model, "Training", epoch)
+        if mode != "WITHOUT":
+            yprov4ml.save_model_version("mnist_model_version", mnist_model, is_output_to="Training", step=epoch)
     if mode != "WITHOUT": 
         yprov4ml.end_run(create_graph=False, create_svg=False, crate_ro_crate=False)
 

@@ -21,3 +21,4 @@
     - [Usage with Lightning](./usage_lightning.md)
     - [Usage with ItwinAI Logger](./usage_itwinAI_logger.md)
     - [Reproducible Example](./reproducible_example.md)
+- [Testing](./testing.md)

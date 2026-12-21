@@ -84,7 +84,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html" class="active"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">4.</strong> Provenance Graph</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">5.</strong> Logging</a></li><li class="chapter-item expanded "><a href="prov_collection.html"><strong aria-hidden="true">6.</strong> Prov Collection</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="carbon.html"><strong aria-hidden="true">7.1.</strong> Carbon Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li><li class="chapter-item expanded "><a href="registering_metrics.html"><strong aria-hidden="true">7.4.</strong> Registering Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_viewer.html"><strong aria-hidden="true">9.</strong> Provenance Viewer</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">10.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">11.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">11.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">11.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">11.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="prov_getters_example.html"><strong aria-hidden="true">11.4.</strong> Viewing Data</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">11.5.</strong> Reproducible Example</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html" class="active"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="ontology.html"><strong aria-hidden="true">4.</strong> Ontology</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">5.</strong> Provenance Graphs and Cards</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">6.</strong> Logging</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="custom_metrics.html"><strong aria-hidden="true">7.1.</strong> Custom Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">9.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">10.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">10.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">10.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">10.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">10.4.</strong> Reproducible Example</a></li></ol></li><li class="chapter-item expanded "><a href="testing.html"><strong aria-hidden="true">11.</strong> Testing</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
         </nav>
@@ -146,37 +146,55 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="setup"><a class="header" href="#setup">Setup</a></h1>
-<p>Before using the library, the user must set up the MLFlow execution, as well as library specific configurations: </p>
-<pre><code class="language-python">prov4ml.start_run(
-    prov_user_namespace: str,
-    experiment_name: Optional[str] = None,
+<p>Before using the library, the user must set up the yProv4ML execution, as well as library specific configurations: </p>
+<pre><code class="language-python">yprov4ml.start_run(
+    experiment_name: str,
+    prov_user_namespace: Optional[str] = None,
     provenance_save_dir: Optional[str] = None,
     collect_all_processes: Optional[bool] = False,
-    save_after_n_logs: int = 100,
+    save_after_n_logs: Optional[int] = 100,
     rank : Optional[int] = None, 
-    disable_codecarbon : bool = False,
+    metrics_file_type: str = &quot;csv&quot;,
+    csv_separator : str = &quot;,&quot;, 
+    use_compressor: Optional[Union[CompressorType, bool]] = None,
+    use_run_id: Optional[int] = None, 
 )
 </code></pre>
 <p>The parameters are as follows:</p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>prov_user_namespace</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. User namespace for the provenance graph</td></tr>
 <tr><td style="text-align: left"><code>experiment_name</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Name of the experiment</td></tr>
-<tr><td style="text-align: left"><code>provenance_save_dir</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Directory to save the provenance graph</td></tr>
+<tr><td style="text-align: left"><code>prov_user_namespace</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Optional</strong>. User namespace for the provenance graph</td></tr>
+<tr><td style="text-align: left"><code>provenance_save_dir</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Optional</strong>. Directory to save the provenance graph</td></tr>
 <tr><td style="text-align: left"><code>collect_all_processes</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to collect all processes</td></tr>
 <tr><td style="text-align: left"><code>save_after_n_logs</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Save the graph after n logs</td></tr>
 <tr><td style="text-align: left"><code>rank</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Rank of the process</td></tr>
-<tr><td style="text-align: left"><code>disable_codecarbon</code></td><td style="text-align: left"><code>Optional[bool]</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to use codecarbon to calculate stats.</td></tr>
+<tr><td style="text-align: left"><code>metrics_file_type</code></td><td style="text-align: left"><code>str</code></td><td style="text-align: left"><strong>Optional</strong>. File format in which to save metrics: <code>&quot;csv&quot;</code> (default), <code>&quot;zarr&quot;</code> or <code>&quot;netcdf&quot;</code></td></tr>
+<tr><td style="text-align: left"><code>csv_separator</code></td><td style="text-align: left"><code>str</code></td><td style="text-align: left"><strong>Optional</strong>. Separator used if <code>metrics_file_type</code> is MetricsType.CSV.</td></tr>
+<tr><td style="text-align: left"><code>use_compressor</code></td><td style="text-align: left"><code>Optional[Union[CompressorType, bool]]</code></td><td style="text-align: left"><strong>Optional</strong>. Compressor used for the run (<code>CompressorType.ZIP</code>, <code>BLOSC_ZSTD</code>, <code>LZ4</code>). <code>BLOSC_ZSTD</code> and <code>LZ4</code> only apply to <code>&quot;zarr&quot;</code> metrics. If None, no compression is applied.</td></tr>
+<tr><td style="text-align: left"><code>use_run_id</code></td><td style="text-align: left"><code>Optional[int]</code></td><td style="text-align: left"><strong>Optional</strong>. Explicit run id to use instead of an auto-incremented one.</td></tr>
 </tbody></table>
 </div>
+<p><code>prov_user_namespace</code> is a required string that defines the namespace under which all provenance data will be grouped. It helps in logically separating and organizing data across different users or projects, ensuring that the provenance graph remains structured and easily navigable. </p>
+<p><code>collect_all_processes</code>: A boolean flag that, when set to True, enables the collection of provenance data from all processes, which is particularly useful in multi-processing or distributed computing environments. By default, this is False, meaning only the main process (at <code>rank</code> 0) will be monitored unless otherwise specified.</p>
+<p><code>save_after_n_logs</code>: An optional integer that determines how frequently the provenance graph should be saved based on the number of logs collected. For example, if set to 100, the graph will be saved every 100 logs. This is essentially a caching system, which balances between execution time and RAM usage.</p>
+<p><code>rank</code>: This optional integer is used in distributed settings to specify the rank or ID of the currently collecting process. Leaving this parameter empty and <code>collect_all_processes</code> to <code>False</code> implies that only the process at <code>rank</code> 0 will collect data. </p>
+<blockquote>
+<p><strong>Note (4.0):</strong> <code>disable_codecarbon</code> and <code>unify_experiments</code> were removed, and <code>log_carbon_metrics</code> no longer exists. Energy and power are reported by <a href="./system.html"><code>log_system_metrics</code></a>.</p>
+</blockquote>
+<hr />
 <p>At the end of the experiment, the user must end the run:</p>
-<pre><code class="language-python">prov4ml.end_run(
+<pre><code class="language-python">yprov4ml.end_run(
     create_graph: Optional[bool] = False, 
     create_svg: Optional[bool] = False, 
+    crate_ro_crate: Optional[bool] = False,
+    create_card: Optional[bool] = False,
 )
 </code></pre>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>create_graph</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to create the graph</td></tr>
-<tr><td style="text-align: left"><code>create_svg</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to create the svg</td></tr>
+<tr><td style="text-align: left"><code>create_graph</code></td><td style="text-align: left"><code>Optional[bool]</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to create the graph</td></tr>
+<tr><td style="text-align: left"><code>create_svg</code></td><td style="text-align: left"><code>Optional[bool]</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to create the svg</td></tr>
+<tr><td style="text-align: left"><code>crate_ro_crate</code></td><td style="text-align: left"><code>Optional[bool]</code></td><td style="text-align: left"><strong>Optional</strong>. Indicates whether to pack the experiment in a ro-crate zip, containing all the run's information.</td></tr>
+<tr><td style="text-align: left"><code>create_card</code></td><td style="text-align: left"><code>Optional[bool]</code></td><td style="text-align: left"><strong>Optional</strong>. Indicates whether to convert the created run directory to <a href="https://arxiv.org/abs/2608.11022">Workflow cards</a> format.</td></tr>
 </tbody></table>
 </div>
 <p>This call allows the library to save the provenance graph in the specified directory. </p>
@@ -184,6 +202,7 @@
     <span style="position: absolute; left: 10px; font-size: 20px;">⚠</span>
     <span style="margin-left: 55px; padding: 5px; background-color: white; border-radius: 5px; width:100%">If create_svg is True then create_graph has to be necessairly set to True, as the creation of the former requires the latter. </span>
 </div>
+<p>We allow to pack the entire experiment data as a <a href="https://www.researchobject.org/ro-crate/">RO-Crate</a> to enable the user to easily share the final execution of his experiment. </p>
 <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
     <a href="installation.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
@@ -197,7 +216,7 @@
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next" href="prov_graph.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next" href="ontology.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -211,29 +230,13 @@
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="prov_graph.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next" href="ontology.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

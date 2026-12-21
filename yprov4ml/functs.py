@@ -6,7 +6,6 @@ from yprov4ml.utils import flops_utils
 from yprov4ml.provenance.provenance_graph import create_prov_document, create_rocrate_in_dir, save_prov_file
 from yprov4ml.prov2card import create_workflow_card
 from yprov4ml.utils.file_utils import _requirements_lookup, _generate_requirements
-from yprov4ml.datamodel.compressor_type import CompressorType
 
 def start_run(
         experiment_name: str,
@@ -17,7 +16,7 @@ def start_run(
         rank : Optional[int] = None, 
         metrics_file_type: str = "csv",
         csv_separator : str = ",", 
-        use_compressor: Optional[Union[CompressorType, bool]] = None,
+        use_compressor: Optional[Union[str, bool]] = None,
         use_run_id: Optional[int] = None, 
     ) -> None:
     global PROV4ML_DATA
@@ -37,11 +36,11 @@ def start_run(
     flops_utils._init_flops_counters()
 
 def end_run(
-        create_graph: Optional[bool] = False, 
-        create_svg: Optional[bool] = False, 
-        crate_ro_crate: Optional[bool] = False, 
-        create_card : Optional[bool] = False, 
-    ) -> str:  
+        create_graph: Optional[bool] = False,
+        create_svg: Optional[bool] = False,
+        crate_ro_crate: Optional[bool] = False,
+        create_card : Optional[bool] = False,
+    ) -> Optional[Tuple[str, Optional[str], Optional[str], Optional[str], Optional[str]]]:
     if not PROV4ML_DATA.is_collecting: return
 
     filename = _generate_requirements(f"./{get_artifacts_dir()}") or _requirements_lookup(f"./{get_artifacts_dir()}")
@@ -82,6 +81,6 @@ def get_run_dir():
     return PROV4ML_DATA.EXPERIMENT_DIR
 
 # --- Compatibility layer for INTERTWIN-AI ---
-def log_provenance_documents(create_graph: Optional[bool] = False, create_svg: Optional[bool] = False, crate_ro_crate: Optional[bool]=False) -> Tuple[str, Optional[str], Optional[str]]:
+def log_provenance_documents(create_graph: Optional[bool] = False, create_svg: Optional[bool] = False, crate_ro_crate: Optional[bool]=False) -> Optional[Tuple[str, Optional[str], Optional[str], Optional[str], Optional[str]]]:
     return end_run(create_graph, create_svg, crate_ro_crate)
 # --- Compatibility layer for INTERTWIN-AI ---

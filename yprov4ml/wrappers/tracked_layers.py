@@ -1,6 +1,7 @@
 import torch.nn as nn
 import zarr
 import numpy as np
+import os
 import threading
 import queue
 import atexit
@@ -58,6 +59,7 @@ class WeightDistributionTrackedModel(nn.Module):
         self.arrays = {}       # zarr arrays keyed by (layer, stat)
         self.initial_size = 32
         self._tracked_layers = self._collect_layers()
+        self._closed = False
         atexit.register(self.close)
 
     # ------------------------------------------------------------------
@@ -171,15 +173,27 @@ class WeightDistributionTrackedModel(nn.Module):
         return self.model(x)
 
     def close(self):
-        # Drain the writer thread
-        self.writer.queue.put(None)
-        self.writer.join()
+        if self._closed:
+            return
+        self._closed = True
 
-        PROV4ML_DATA.add_artifact(
-            self.model_name,
-            self.model_path,
-            is_input_to=self.is_input_to,
-            is_output_to=self.is_output_to,
-            is_model=False,
-        )
-        shutil.rmtree(self.model_path)
+        # Drain the writer thread
+        try:
+            self.writer.queue.put(None)
+            self.writer.join(timeout=5)
+        except Exception:
+            pass
+
+        try:
+            PROV4ML_DATA.add_artifact(
+                self.model_name,
+                self.model_path,
+                is_input_to=self.is_input_to,
+                is_output_to=self.is_output_to,
+                is_model=False,
+            )
+        except Exception:
+            pass
+
+        if os.path.exists(self.model_path):
+            shutil.rmtree(self.model_path)

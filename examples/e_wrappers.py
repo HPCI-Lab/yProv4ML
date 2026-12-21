@@ -75,7 +75,7 @@ for epoch in range(EPOCHS):
         optim.step()
         losses.append(loss.item())
     
-        # log system and carbon metrics (once per epoch), as well as the execution time
+        # log system metrics (once per epoch), as well as the execution time
         yprov4ml.log_metric("MSE", loss.item(), is_output_to="Training", step=epoch)
         yprov4ml.log_system_metrics(is_output_to="Training", step=epoch)
 

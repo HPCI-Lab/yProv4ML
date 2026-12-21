@@ -32,6 +32,22 @@ def _unwrap(value: Any) -> Any:
 def _is_metric(entity: dict) -> bool:
     return entity.get("prov:type") == "provml:Metric"
 
+
+def _metric_attr(attrs: dict, name: str):
+    """Metric context/source attributes may be serialized under either prefix."""
+    for prefix in ("yprov4ml:", "yprov:"):
+        if prefix + name in attrs:
+            return attrs[prefix + name]
+    return None
+
+
+def _pop_prefixed(df: pd.DataFrame, name: str, new_name: str, position: int):
+    for prefix in ("yprov4ml:", "yprov:"):
+        col = prefix + name
+        if col in df.columns:
+            df.insert(position, new_name, df.pop(col))
+            return
+
 def _get_source(source : dict | str): 
     if isinstance(source, dict):
         _doc = source
@@ -46,7 +62,14 @@ def _open_file(path: str):
     elif path.endswith(".nc"):
         return xr.open_dataset(path)
     elif path.endswith(".zarr"):
-        return xr.open_zarr(path)
+        # xr.open_zarr is unreliable across zarr major versions; read via zarr directly
+        import zarr
+        g = zarr.open(path, mode="r")
+        return xr.Dataset({
+            "epochs": (("time",), g["epochs"][:]),
+            "values": (("time",), g["values"][:]),
+            "timestamps": (("time",), g["timestamps"][:]),
+        })
     else: 
         return KeyError()
 
@@ -111,9 +134,9 @@ def list_metrics(data : dict | str, context: str | None = None, source: str | No
     for name, attrs in _doc.get("entity", {}).items():
         if not _is_metric(attrs):
             continue
-        if context is not None and attrs.get("yprov:context") != context:
+        if context is not None and _unwrap(_metric_attr(attrs, "context")) != context:
             continue
-        if source is not None and attrs.get("yprov:source") != source:
+        if source is not None and _unwrap(_metric_attr(attrs, "source")) != source:
             continue
         rows[name] = {k: _unwrap(v) for k, v in attrs.items()}
 
@@ -126,10 +149,8 @@ def list_metrics(data : dict | str, context: str | None = None, source: str | No
     # Convenience: expose short metric name and context as top-level cols
     if "prov:label" in df.columns:
         df.insert(0, "label", df.pop("prov:label"))
-    if "yprov:context" in df.columns:
-        df.insert(1, "context", df.pop("yprov:context"))
-    if "yprov:source" in df.columns:
-        df.insert(2, "source", df.pop("yprov:source"))
+    _pop_prefixed(df, "context", "context", 1)
+    _pop_prefixed(df, "source", "source", 2)
     if "dcterms:identifier" in df.columns:
         df.insert(3, "csv_path", df.pop("dcterms:identifier"))
 
@@ -142,29 +163,29 @@ def list_metric_paths(data : dict | str, context: str | None = None, source : st
     for name, attrs in _doc.get("entity", {}).items():
         if not _is_metric(attrs):
             continue
-        if context is not None and attrs.get("yprov:context") != context:
+        if context is not None and _unwrap(_metric_attr(attrs, "context")) != context:
             continue
-        if source is not None and attrs.get("yprov:source") != source:
+        if source is not None and _unwrap(_metric_attr(attrs, "source")) != source:
             continue
-        csv_id = attrs.get("dcterms:identifier", "")
+        csv_id = _unwrap(attrs.get("dcterms:identifier", ""))
         if file_type is None or file_type == csv_id.split(".")[-1]:  
             result[name] = csv_id
     return result
 
 
-def get_metric(data : dict | str, name: str | None = None, context: str | None = None, source : str | None = None): 
+def get_metric(data : dict | str, name: str | None = None, context: str | None = None, source : str | None = None):
     _doc = _get_source(data)
-    name = f"{name}_{context}_{source}"
-    for _, attrs in _doc.get("entity", {}).items():
+    for entity_name, attrs in _doc.get("entity", {}).items():
         if not _is_metric(attrs):
             continue
-        if context is not None and attrs.get("yprov:context") != context:
+        if context is not None and _unwrap(_metric_attr(attrs, "context")) != context:
             continue
-        if source is not None and attrs.get("yprov:source") != source:
+        if source is not None and _unwrap(_metric_attr(attrs, "source")) != source:
             continue
-        csv_id = attrs.get("dcterms:identifier", "")
-        if name in csv_id: 
-            return _open_file(csv_id)
+        csv_id = _unwrap(attrs.get("dcterms:identifier", ""))
+        if name is not None and not (entity_name == name or f"{name}_" in str(csv_id)):
+            continue
+        return _open_file(str(csv_id))
 
 
 def list_runs_in_proj(path: str | Path): 

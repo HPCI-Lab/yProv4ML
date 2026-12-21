@@ -87,7 +87,7 @@ def custom_prov_to_dot(
             ann_rows.extend(
                 ANNOTATION_ROW_TEMPLATE
                 % (
-                    attr.uri,
+                    ' title="%s"' % attr.uri,
                     escape(str(attr)),
                     ' href="%s"' % value.uri if isinstance(value, Identifier) else "",
                     escape(

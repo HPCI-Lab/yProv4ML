@@ -60,9 +60,9 @@ class MetricInfo:
             dataset = nc.Dataset(netcdf_file, mode='w', format='NETCDF4')
             dataset._name = self.name
             dataset._is_input_to = str(self.is_input_to)
-            dataset._is_output_to = str(self._is_output_to)
+            dataset._is_output_to = str(self.is_output_to)
 
-            compression = 'zlib' if self.use_compressor else None
+            compression = 'zlib' if compressor_to_type(self.use_compressor) else None
             dataset.createDimension('time', None)
             dataset.createVariable('epochs', 'i4', ('time',), compression)
             dataset.createVariable('values', 'f4', ('time',), compression)
@@ -107,16 +107,47 @@ class MetricInfo:
                 values.append(value)
                 timestamps.append(timestamp)
 
-        if 'epochs' not in dataset:
-            dataset.create_array('epochs', shape=(0,), chunks=(ZARR_CHUNK_SIZE,), dtype='i4', compressors=compressor_to_type(self.use_compressor))
-            dataset.create_array('values', shape=(0,), chunks=(ZARR_CHUNK_SIZE,), dtype='f4', compressors=compressor_to_type(self.use_compressor))
-            dataset.create_array('timestamps', shape=(0,), chunks=(ZARR_CHUNK_SIZE,), dtype='i8', compressors=compressor_to_type(self.use_compressor))
+        compressor = compressor_to_type(self.use_compressor)
 
-        dataset['epochs'].append(epochs)
-        dataset['values'].append(values)
-        dataset['timestamps'].append(timestamps)
+        for arr_name, data in (("epochs", epochs), ("values", values), ("timestamps", timestamps)):
+            if arr_name not in dataset:
+                if hasattr(dataset, "create_array"):
+                    # Zarr v3 API
+                    kwargs = {}
+                    if compressor is not None:
+                        kwargs["compressors"] = [compressor]
+                    dataset.create_array(
+                        arr_name, shape=(0,), chunks=(ZARR_CHUNK_SIZE,),
+                        dtype='i8' if arr_name == "timestamps" else ('f4' if arr_name == "values" else 'i4'),
+                        overwrite=True, **kwargs,
+                    )
+                else:
+                    # Zarr v2 API
+                    dataset.create_dataset(
+                        arr_name, shape=(0,), chunks=(ZARR_CHUNK_SIZE,),
+                        dtype='i8' if arr_name == "timestamps" else ('f4' if arr_name == "values" else 'i4'),
+                        overwrite=True, compressor=compressor,
+                    )
+
+            arr = dataset[arr_name]
+            if hasattr(arr, "append"):
+                arr.append(data)
+            else:
+                # Zarr v3 has no Array.append; resize and assign instead
+                n = len(data)
+                old = arr.shape[0]
+                arr.resize((old + n,))
+                arr[old:old + n] = data
 
         dataset.store.close()
+
+        # consolidate metadata so xarray/zarr readers (e.g. xr.open_zarr) work
+        consolidate = getattr(zarr, "consolidate_metadata", None)
+        if consolidate is not None:
+            try:
+                consolidate(zarr_file)
+            except Exception:
+                pass
 
     def save_to_txt(self, txt_file: str,  csv_separator : str = ",") -> None:
         file_exists = os.path.exists(txt_file)

@@ -20,7 +20,9 @@ import math
 import pandas as pd
 import xarray as xr
 
-def get_metric_stats_from_file(metric_file_path: str): 
+def get_metric_stats_from_file(metric_file_path: str):
+    if not os.path.exists(metric_file_path):
+        return "", "", "", ""
     # CSV Files
     mT, MT, mean, fin = "", "", "", ""
     if metric_file_path.endswith(".csv"): 
@@ -34,26 +36,35 @@ def get_metric_stats_from_file(metric_file_path: str):
     # NetCDF Files (.nc)
     elif metric_file_path.endswith(".nc"):
         ds = xr.open_dataset(metric_file_path)
-        mT = ds["timestep"].min().item()
-        MT = ds["timestep"].max().item()
-        mean = ds["value"].max().item()
-        fin = ds["value"].max().item()
+        mT = ds["timestamps"].min().item()
+        MT = ds["timestamps"].max().item()
+        mean = ds["values"].max().item()
+        fin = ds["values"].max().item()
+        ds.close()
     # Zarr Files (.zarr)
     elif metric_file_path.endswith(".zarr") or metric_file_path.endswith("/"):
-        ds = xr.open_zarr(metric_file_path)
-        mT = ds["timestep"].min().item()
-        MT = ds["timestep"].max().item()
-        mean = ds["value"].max().item()
-        fin = ds["value"].max().item()
+        import numpy as np
+        import zarr
+        g = zarr.open(metric_file_path, mode="r")
+        timestamps = np.asarray(g["timestamps"][:])
+        values = np.asarray(g["values"][:])
+        mT = float(timestamps.min())
+        MT = float(timestamps.max())
+        mean = float(values.max())
+        fin = float(values.max())
     
     else:
         raise ValueError(f"Unsupported file format: {metric_file_path}")
-    # Handle NaNs
-    if not isinstance(mT, float) or math.isnan(mT): mT = ""
-    if not isinstance(MT, float) or math.isnan(MT): MT = ""
-    if not isinstance(mean, float) or math.isnan(mean): mean = ""
-    if not isinstance(fin, float) or math.isnan(fin): fin = ""
-    
+    # Handle NaNs and non-numeric values; stats may be ints (timestamps)
+    def _clean(v):
+        try:
+            f = float(v)
+        except (TypeError, ValueError):
+            return ""
+        return "" if math.isnan(f) else f
+
+    mT, MT, mean, fin = _clean(mT), _clean(MT), _clean(mean), _clean(fin)
+
     return mT, MT, mean, fin
 
 def create_prov_document() -> prov.ProvDocument:
@@ -110,17 +121,19 @@ def save_prov_file(
     if create_svg and not create_graph:
         raise ValueError("Cannot create SVG without creating the graph.")
 
+    out_dir = os.path.dirname(os.path.abspath(prov_file))
+
     dot_filename = None
     if create_graph:
         dot_filename = os.path.basename(prov_file).replace(".json", ".dot")
-        path_dot = os.path.join(PROV4ML_DATA.EXPERIMENT_DIR, dot_filename)
+        path_dot = os.path.join(out_dir, dot_filename)
         with open(path_dot, 'w') as prov_dot:
             prov_dot.write(custom_prov_to_dot(doc).to_string())
 
     svg_filename = None
     if create_svg:
         svg_filename = os.path.basename(prov_file).replace(".json", ".svg")
-        path_svg = os.path.join(PROV4ML_DATA.EXPERIMENT_DIR, svg_filename)
+        path_svg = os.path.join(out_dir, svg_filename)
         os.system(f"dot -Tsvg {path_dot} > {path_svg}")
 
     return dot_filename, svg_filename
@@ -171,14 +184,14 @@ def create_rocrate_in_dir(directory):
     crate_path = f"{directory}.zip"
     crate = ROCrate()
 
-    for (d, _, fs) in os.walk(directory): 
-        for f in fs: 
+    for (d, _, fs) in os.walk(directory):
+        for f in fs:
             file_path = d + "/" + f
             if Path(file_path).exists():
                 property = get_properties_from_file(file_path)
-                property["@type"] = "File" 
-                property["@id"] = file_path
-                crate.add_file(file_path, dest_path=file_path, properties=property)
+                property["@type"] = "File"
+                rel_path = os.path.relpath(file_path, directory)
+                crate.add_file(file_path, dest_path=rel_path, properties=property)
 
     # crate.write("exp_crate")
     crate.write_zip(crate_path)

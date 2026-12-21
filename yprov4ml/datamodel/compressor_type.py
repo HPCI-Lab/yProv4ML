@@ -1,24 +1,21 @@
-
-import zarr
 import numcodecs
-from enum import Enum
 
-class CompressorType(Enum):
-    NONE = None
-    ZIP = "zip"
-    BLOSC_ZSTD = "blosc_zstd"
-    LZ4 = "l4"
+# Compressor names are plain strings
+COMPRESSOR_NONE = "none"
+COMPRESSOR_ZIP = "zip"
+COMPRESSOR_BLOSC_ZSTD = "blosc_zstd"
+COMPRESSOR_LZ4 = "l4"
 
-COMPRESSORS_FOR_ZARR = [CompressorType.BLOSC_ZSTD, CompressorType.LZ4]
+COMPRESSORS_FOR_ZARR = [COMPRESSOR_BLOSC_ZSTD, COMPRESSOR_LZ4]
 
-def compressor_to_type(comp): 
-    if comp == CompressorType.NONE: 
+
+def compressor_to_type(comp):
+    if comp in (None, False, "", COMPRESSOR_NONE):
         return None
-    elif comp == CompressorType.ZIP: 
+    if comp is True or comp == COMPRESSOR_ZIP:
         return "zip"
-    elif comp == CompressorType.BLOSC_ZSTD: 
-        return zarr.codecs.BloscCodec(cname='zstd')
-    elif comp == CompressorType.LZ4: 
+    if comp == COMPRESSOR_BLOSC_ZSTD:
+        return numcodecs.Blosc(cname='zstd')
+    if comp == COMPRESSOR_LZ4:
         return numcodecs.lz4.LZ4()
-    else: 
-        raise AttributeError(f">compressor_to_type(): compressor {comp} not found")
+    raise AttributeError(f">compressor_to_type(): compressor {comp} not found")

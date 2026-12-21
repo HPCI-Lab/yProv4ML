@@ -11,7 +11,7 @@ from datetime import datetime
 
 from yprov4ml.datamodel.artifact_data import ArtifactInfo
 from yprov4ml.datamodel.metric_data import MetricInfo
-from yprov4ml.datamodel.compressor_type import CompressorType, COMPRESSORS_FOR_ZARR
+from yprov4ml.datamodel.compressor_type import COMPRESSORS_FOR_ZARR
 from yprov4ml.utils import funcs
 from yprov4ml.utils.prov_utils import get_or_create_activity
 from yprov4ml.utils.funcs import get_global_rank, get_runtime_type, get_local_timezone_info
@@ -67,36 +67,40 @@ class Prov4MLData:
             rank: Optional[int] = None, 
             metrics_file_type: str = "nc",
             csv_separator:str = ",", 
-            use_compressor: Optional[Union[CompressorType, bool]] = None,
+            use_compressor: Optional[Union[str, bool]] = None,
             use_run_id: Optional[int] = None, 
         ) -> None:
 
         self.global_rank = funcs.get_global_rank() if rank is None else rank
         self.is_collecting = self.global_rank is None or int(self.global_rank) == 0 or collect_all_processes
-        
-        if not self.is_collecting: 
-            self.add_metric = lambda: None
-            self.add_artifact = lambda: None
-            self.save_metric_to_file = lambda: None
-            self.save_all_metrics = lambda: None
-            self.add_parameter = lambda: None
+
+        # restore real methods if a previous non-collecting run shadowed them
+        for m in ("add_metric", "add_artifact", "save_metric_to_file", "save_all_metrics", "add_parameter"):
+            self.__dict__.pop(m, None)
+
+        if not self.is_collecting:
+            noop = lambda *a, **k: None
+            self.add_metric = noop
+            self.add_artifact = noop
+            self.save_metric_to_file = noop
+            self.save_all_metrics = noop
+            self.add_parameter = noop
             return
 
         self.save_metrics_after_n_logs = save_after_n_logs
         if prov_save_path: self.PROV_SAVE_PATH = prov_save_path
         if user_namespace: self.USER_NAMESPACE = user_namespace
 
-        if use_compressor in COMPRESSORS_FOR_ZARR and metrics_file_type != "zarr": 
+        has_compressor = use_compressor not in (None, False, "", "none")
+        if has_compressor and metrics_file_type != "zarr" and use_compressor in COMPRESSORS_FOR_ZARR:
             warnings.warn(f">start_run(): use_compressor chosen is only compatible with str.ZARR, but saving type is {metrics_file_type}, the compressor chosen will have no effect")
-        if metrics_file_type == "zarr" and use_compressor != False and use_compressor not in COMPRESSORS_FOR_ZARR: 
+        if metrics_file_type == "zarr" and has_compressor and use_compressor not in COMPRESSORS_FOR_ZARR:
             raise AttributeError(f">start_run(): use_compressor chosen is only compatible with str.ZARR")
 
-        if metrics_file_type == "zarr" and use_compressor:
-            use_compressor = CompressorType.BLOSC_ZSTD
-        elif metrics_file_type in ["nc", "csv"] and use_compressor:
-            use_compressor = CompressorType.ZIP
-        if not use_compressor: 
-            use_compressor = CompressorType.NONE
+        if metrics_file_type in ["nc", "csv"] and has_compressor:
+            use_compressor = "zip"
+        if not has_compressor:
+            use_compressor = None
 
         if use_run_id is not None: 
             self.RUN_ID = use_run_id
@@ -278,7 +282,7 @@ class Prov4MLData:
             paths = _get_source_files()
             for path in paths: 
                 os.makedirs(os.path.join(self.ARTIFACTS_DIR, "src"), exist_ok=True)
-                self.add_artifact(path, path, is_model=False, is_input=True)
+                self.add_artifact(path, path, is_model=False, is_input_to="source_code")
 
     def add_metric(self, metric: str, value: Any, step: int = 0, is_input_to: Optional[Any] = None, is_output_to: Optional[str] = None, timestamp: Optional[int] = None) -> None:
         timestamp = timestamp or funcs.get_current_time_millis()
@@ -323,7 +327,7 @@ class Prov4MLData:
         if is_model: 
             local_attrs.setdefault(f'{self.PROV_PREFIX}:type', f"{self.PROVML_PREFIX}:Model")
 
-        if artifact_path: 
+        if artifact_path and os.path.exists(artifact_path):
             file_size = os.path.getsize(artifact_path)
             local_attrs.setdefault(f'{self.yProv_PREFIX}:fileSizeInBytes', file_size)
 

@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Prov Collection - yProv4ML Documentation</title>
+        <title>Testing - yProv4ML Documentation</title>
 
 
         <!-- Custom HTML head -->
@@ -84,7 +84,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">4.</strong> Provenance Graph</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">5.</strong> Logging</a></li><li class="chapter-item expanded "><a href="prov_collection.html" class="active"><strong aria-hidden="true">6.</strong> Prov Collection</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="carbon.html"><strong aria-hidden="true">7.1.</strong> Carbon Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li><li class="chapter-item expanded "><a href="registering_metrics.html"><strong aria-hidden="true">7.4.</strong> Registering Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_viewer.html"><strong aria-hidden="true">9.</strong> Provenance Viewer</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">10.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">11.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">11.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">11.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">11.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="prov_getters_example.html"><strong aria-hidden="true">11.4.</strong> Viewing Data</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">11.5.</strong> Reproducible Example</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="ontology.html"><strong aria-hidden="true">4.</strong> Ontology</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">5.</strong> Provenance Graphs and Cards</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">6.</strong> Logging</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="custom_metrics.html"><strong aria-hidden="true">7.1.</strong> Custom Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">9.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">10.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">10.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">10.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">10.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">10.4.</strong> Reproducible Example</a></li></ol></li><li class="chapter-item expanded "><a href="testing.html" class="active"><strong aria-hidden="true">11.</strong> Testing</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
         </nav>
@@ -145,33 +145,35 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="provenance-collection-creation"><a class="header" href="#provenance-collection-creation">Provenance Collection Creation</a></h1>
-<div style="display: flex; align-items: center; background-color: #cc3300; color: #333; border: 5px solid #cc3300; font-weight: bold; border-radius: 5px; position: relative;">
-    <span style="position: absolute; left: 10px; font-size: 20px;">‼</span>
-    <span style="margin-left: 35px; padding: 5px; background-color: white; border-radius: 5px; width: 100%">This feature is temporarily removed</span>
-</div>
-<p>The provenance collection functionality can be used to create a summary file linking all PROV-JSON files generated during a run. These files come from distributed execution, where each process generates its own log file, and the user may want to create a single file containing all the information.</p>
-<p>The collection can be created with the following command: </p>
-<pre><code class="language-bash">python -m prov4ml.prov_collection --experiment_path experiment_path --output_dir output_dir
+                        <h1 id="testing-"><a class="header" href="#testing-">Testing 🧪</a></h1>
+<p>yProv4ML ships with a pytest-based test suite that exercises the whole public API: run lifecycle, metric/artifact logging, provenance document generation, the model/dataset wrappers, both logger integrations, and the utility modules.</p>
+<h2 id="running-the-tests"><a class="header" href="#running-the-tests">Running the tests</a></h2>
+<pre><code class="language-bash"># from the repository root
+python -m pytest tests/ -v
 </code></pre>
-<p>Where <code>experiment_path</code> is the path to the experiment directory containing all the PROV-JSON files, and <code>output_dir</code> is the directory where the collection file will be saved. </p>
-<div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
-    <a href="logging.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
-    <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
-    <a href="metrics.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">Next →</a>
+<p>The suite expects the project dependencies to be installed (see <a href="./installation.html">Installation</a>). Note that <code>fvcore</code> is currently incompatible with torch &gt;= 2.6, so the tests are known to pass with <code>torch==2.5.1</code> / <code>torchvision==0.20.1</code> on Python 3.12.</p>
+<h2 id="what-is-covered"><a class="header" href="#what-is-covered">What is covered</a></h2>
+<p>The tests live in the <code>tests/</code> directory and are organized by module:</p>
+<div class="table-wrapper"><table><thead><tr><th>File</th><th>Coverage</th></tr></thead><tbody>
+<tr><td><code>test_datamodel.py</code></td><td><code>MetricInfo</code> (csv/netCDF/zarr export, append, separators), <code>ArtifactInfo</code>, compressor strings, <code>get_file_type</code>, <code>get_source_from_kind</code></td></tr>
+<tr><td><code>test_logging.py</code></td><td><code>start_run</code>/<code>end_run</code> lifecycle, <code>log_param</code>/<code>log_metric</code>/<code>log_artifact</code>/<code>log_model</code>/<code>log_dataset</code>/<code>log_system_metrics</code>/<code>log_execution_command</code>/<code>log_source_code</code>/<code>log_flops_*</code>, csv/netCDF/zarr metric files, periodic flushing, non-collecting ranks, getters round-trip</td></tr>
+<tr><td><code>test_wrappers.py</code></td><td><code>ProvenanceTrackedFunction</code>, <code>ProvenanceTrackedModel</code>, <code>WeightDistributionTrackedModel</code>, <code>IndexedDatasetWrapper</code></td></tr>
+<tr><td><code>test_provenance.py</code></td><td>prov→DOT/SVG conversion, RO-Crate zip export, metric statistics extraction, end-to-end <code>end_run</code> outputs</td></tr>
+<tr><td><code>test_itwinai_logger.py</code></td><td><code>ProvMLItwinAILogger</code> log-frequency and worker filtering, all <code>kind</code> values</td></tr>
+<tr><td><code>test_lightning.py</code></td><td><code>yProvMLLogger</code>/<code>yProvMLCallback</code> and a full <code>lightning.pytorch.Trainer</code> fit</td></tr>
+<tr><td><code>test_utils.py</code></td><td>file/time/system utilities, <code>Tracker</code>, getters helpers</td></tr>
+</tbody></table>
 </div>
+<p>Most tests run against a temporary <code>provenance_save_dir</code>, so no artifacts are written to the repository. Tests that need GraphViz (<code>create_svg=True</code>) require the <code>dot</code> binary; the suite skips those assertions gracefully when it is missing.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="logging.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="reproducible_example.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next" href="metrics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                                <i class="fa fa-angle-right"></i>
-                            </a>
 
                         <div style="clear: both"></div>
                     </nav>
@@ -179,33 +181,14 @@
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="logging.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="reproducible_example.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="metrics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
-                        <i class="fa fa-angle-right"></i>
-                    </a>
             </nav>
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

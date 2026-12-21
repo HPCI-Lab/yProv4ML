@@ -33,7 +33,7 @@ class yProvMLLogger(Logger):
         save_after_n_logs: int = 100,
         collect_all_processes: bool = False,
         metrics_file_type: str = "csv",
-        use_compressor: bool = False,
+        use_compressor: Union[str, bool] = False,
         create_graph: bool = True,
         create_svg: bool = True,
         create_ro_crate: bool = False,

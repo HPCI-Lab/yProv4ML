@@ -84,7 +84,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">4.</strong> Provenance Graph</a></li><li class="chapter-item expanded "><a href="logging.html" class="active"><strong aria-hidden="true">5.</strong> Logging</a></li><li class="chapter-item expanded "><a href="prov_collection.html"><strong aria-hidden="true">6.</strong> Prov Collection</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="carbon.html"><strong aria-hidden="true">7.1.</strong> Carbon Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li><li class="chapter-item expanded "><a href="registering_metrics.html"><strong aria-hidden="true">7.4.</strong> Registering Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_viewer.html"><strong aria-hidden="true">9.</strong> Provenance Viewer</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">10.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">11.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">11.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">11.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">11.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="prov_getters_example.html"><strong aria-hidden="true">11.4.</strong> Viewing Data</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">11.5.</strong> Reproducible Example</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="ontology.html"><strong aria-hidden="true">4.</strong> Ontology</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">5.</strong> Provenance Graphs and Cards</a></li><li class="chapter-item expanded "><a href="logging.html" class="active"><strong aria-hidden="true">6.</strong> Logging</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="custom_metrics.html"><strong aria-hidden="true">7.1.</strong> Custom Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_getters.html"><strong aria-hidden="true">9.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">10.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">10.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">10.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">10.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">10.4.</strong> Reproducible Example</a></li></ol></li><li class="chapter-item expanded "><a href="testing.html"><strong aria-hidden="true">11.</strong> Testing</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
         </nav>
@@ -146,136 +146,163 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="general-logging"><a class="header" href="#general-logging">General Logging</a></h1>
-<p>When logging parameters and metrics, the user must specify the context of the information. 
-The available contexts are: </p>
-<ul>
-<li><code>TRAINING</code>: adds the information to the training context</li>
-<li><code>VALIDATION</code>: adds the information to the validation context</li>
-<li><code>TESTING</code>: adds the information to the testing context</li>
-</ul>
-<div style="display: flex; align-items: center; margin: 20px 0;">
-    <hr style="flex-grow: 0.05; border: 2px solid #009B77; margin: 0;">
-    <span style="background: white; padding: 0 10px; font-weight: bold; color: #009B77;">Example:</span>
-    <hr style="flex-grow: 1; border: 2px solid #009B77; margin: 0;">
-</div>
-<pre><code class="language-python">class MyNewContext(Enum): 
-    PREPROCESSING = 3
-    INFERENCE = 4
-</code></pre>
-<hr style="border: 2px solid #009B77; margin: 20px 0;">
+<p>In 4.0 the context of the information is expressed through the <code>is_input_to</code> and <code>is_output_to</code> arguments: strings naming the activities that consume or produce the item (for instance <code>&quot;Training_0&quot;</code>, <code>&quot;Validation_0&quot;</code>, <code>&quot;Testing_0&quot;</code>).</p>
 <h2 id="log-parameters"><a class="header" href="#log-parameters">Log Parameters</a></h2>
 <p>To specify arbitrary training parameters used during the execution of the experiment, the user can call the following function. </p>
-<pre><code class="language-python">prov4ml.log_param(
+<pre><code class="language-python">yprov4ml.log_param(
     key: str, 
-    value: str, 
+    value: Any, 
+    is_input_to : Optional[str] = None, 
+    is_output_to : Optional[str] = None
 )
 </code></pre>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
 <tr><td style="text-align: left"><code>key</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Name of the parameter</td></tr>
 <tr><td style="text-align: left"><code>value</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Value of the parameter</td></tr>
+<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that uses the parameter as input</td></tr>
+<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity or tool that produced the parameter</td></tr>
 </tbody></table>
 </div>
-<h2 id="log-metrics"><a class="header" href="#log-metrics">Log Metrics</a></h2>
-<p>To specify metrics, which can be tracked during the execution of the experiment, the user can call the following function.</p>
-<pre><code class="language-python">prov4ml.log_metric(
-    key: str, 
-    value: float, 
-    context:Context, 
-    step: Optional[int] = None, 
-    source: LoggingItemKind = None, 
-)
-</code></pre>
-<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>key</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Name of the metric</td></tr>
-<tr><td style="text-align: left"><code>value</code></td><td style="text-align: left"><code>float</code></td><td style="text-align: left"><strong>Required</strong>. Value of the metric</td></tr>
-<tr><td style="text-align: left"><code>context</code></td><td style="text-align: left"><code>prov4ml.Context</code></td><td style="text-align: left"><strong>Required</strong>. Context of the metric</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the metric</td></tr>
-<tr><td style="text-align: left"><code>source</code></td><td style="text-align: left"><code>LoggingItemKind</code></td><td style="text-align: left"><strong>Optional</strong>. Source of the metric</td></tr>
-</tbody></table>
-</div>
-<p>The <em>step</em> parameter is optional and can be used to specify the current time step of the experiment, for example the current epoch.
-The <em>source</em> parameter is optional and can be used to specify the source of the metric, so for example which library the data comes from. If omitted, yProv4ML will try to automatically determine the origin. </p>
 <h2 id="log-artifacts"><a class="header" href="#log-artifacts">Log Artifacts</a></h2>
 <p>To log artifacts, the user can call the following function.</p>
-<pre><code class="language-python">prov4ml.log_artifact(
+<pre><code class="language-python">yprov4ml.log_artifact(
+    artifact_name : str, 
     artifact_path : str, 
-    value : Any, 
-    context: Context,
-    step: Optional[int] = None, 
-    timestamp: Optional[int] = None,
-    log_copy_in_prov_directory : bool = True,
+    is_input_to : Optional[str] = None, 
+    is_output_to : Optional[str] = None, 
+    step: int = 0, 
+    is_model : bool = False, 
+    other_attrs : Optional[dict] = None, 
 )
 </code></pre>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>artifact_name</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Label to give to the artifact</td></tr>
 <tr><td style="text-align: left"><code>artifact_path</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Path to the artifact</td></tr>
-<tr><td style="text-align: left"><code>value</code></td><td style="text-align: left"><code>Any</code></td><td style="text-align: left"><strong>Required</strong>. The artifact</td></tr>
-<tr><td style="text-align: left"><code>context</code></td><td style="text-align: left"><code>prov4ml.Context</code></td><td style="text-align: left"><strong>Required</strong>. Context of the artifact</td></tr>
-<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the artifact</td></tr>
-<tr><td style="text-align: left"><code>timestamp</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Timestamp of the artifact</td></tr>
-<tr><td style="text-align: left"><code>log_copy_in_prov_directory</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Copies file in artifact directory</td></tr>
+<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that uses the artifact as input</td></tr>
+<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that generates the artifact</td></tr>
+<tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><strong>Optional</strong>. Step of the artifact (default 0)</td></tr>
+<tr><td style="text-align: left"><code>is_model</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether the artifact is a model</td></tr>
+<tr><td style="text-align: left"><code>other_attrs</code></td><td style="text-align: left"><code>Optional[dict]</code></td><td style="text-align: left"><strong>Optional</strong>. Extra PROV attributes to attach to the artifact entity</td></tr>
 </tbody></table>
 </div>
 <p>The function logs the artifact in the current experiment. The artifact can be a file or a directory. 
 All logged artifacts are saved in the artifacts directory of the current experiment, while the related information is saved in the PROV-JSON file, along with a reference to the file. 
-The <em>value</em> parameter can be any artifact, a file, a path, a value. yProv4ML identifies the correct way to store this parameter in memoty and connect it to the provenance file. 
-If <em>log_copy_in_prov_directory</em> is <code>True</code>, the file at the specified value parameter is copied inside the artefacts directory.</p>
+Use <code>is_input_to</code> for artifacts consumed by an activity (e.g. pretrained model weights) and <code>is_output_to</code> for artifacts it produces. </p>
 <h2 id="log-models"><a class="header" href="#log-models">Log Models</a></h2>
-<pre><code class="language-python">prov4ml.log_model(
+<pre><code class="language-python">yprov4ml.log_model(
+    model_name: str, 
     model: Union[torch.nn.Module, Any], 
-    model_name: str = &quot;default&quot;, 
+    is_input_to : Optional[str] = None, 
+    is_output_to : Optional[str] = None, 
     log_model_info: bool = True, 
     log_model_layers : bool = False,
-    log_as_artifact=True, 
+    other_attrs : Optional[dict] = None,
 )
 </code></pre>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>model_name</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. Name of the model</td></tr>
 <tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Union[torch.nn.Module, Any]</code></td><td style="text-align: left"><strong>Required</strong>. The model to be logged</td></tr>
-<tr><td style="text-align: left"><code>model_name</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Optional</strong>. Name of the model</td></tr>
+<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that uses the model as input</td></tr>
+<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that produces the model</td></tr>
 <tr><td style="text-align: left"><code>log_model_info</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to log model information</td></tr>
 <tr><td style="text-align: left"><code>log_model_layers</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to log model layers</td></tr>
-<tr><td style="text-align: left"><code>log_as_artifact</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to log the model as an artifact</td></tr>
+<tr><td style="text-align: left"><code>other_attrs</code></td><td style="text-align: left"><code>Optional[dict]</code></td><td style="text-align: left"><strong>Optional</strong>. Extra PROV attributes to attach to the model entity</td></tr>
 </tbody></table>
 </div>
 <p>It sets the model for the current experiment. It can be called anywhere before the end of the experiment. 
 The same call also logs some model information, such as the number of parameters and the model architecture memory footprint. 
 The saving of these information can be toggled with the <code>log_model_info = False</code> parameter. 
-The model can be saved as an artifact by setting the <code>log_as_artifact = True</code> parameter, which will save its parameters in the artifacts directory and reference the file in the PROV-JSON file.
 The model layers details can be logged in an external .json file, which will be linked to the provenance file as an artefact. 
 The parameters saved for each layer depend on the type of the latter, but generally include input and output size, as well as dtype. </p>
-<pre><code class="language-python">prov4ml.save_model_version(
-    model: Union[torch.nn.Module, Any], 
+<pre><code class="language-python">yprov4ml.save_model_version(
     model_name: str, 
-    context: Context, 
+    model: Union[torch.nn.Module, Any], 
+    is_input_to : Optional[str] = None, 
+    is_output_to : Optional[str] = None, 
     step: Optional[int] = None, 
-    timestamp: Optional[int] = None
+    other_attrs : Optional[dict] = None, 
 )
 </code></pre>
 <p>The save_model_version function saves the state of a PyTorch model and logs it as an artifact, enabling version control and tracking within machine learning experiments.</p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>model_name</code></td><td style="text-align: left"><code>Union[str, Path]</code></td><td style="text-align: left"><strong>Required</strong>. The name (or path) under which to save the model; a <code>.pt</code> suffix is added if missing.</td></tr>
 <tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>torch.nn.Module</code></td><td style="text-align: left"><strong>Required</strong>. The PyTorch model to be saved.</td></tr>
-<tr><td style="text-align: left"><code>model_name</code></td><td style="text-align: left"><code>str</code></td><td style="text-align: left"><strong>Required</strong>. The name under which to save the model.</td></tr>
-<tr><td style="text-align: left"><code>context</code></td><td style="text-align: left"><code>Context</code></td><td style="text-align: left"><strong>Required</strong>. The context in which the model is saved.</td></tr>
+<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that uses the model as input.</td></tr>
+<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that produces the model.</td></tr>
 <tr><td style="text-align: left"><code>step</code></td><td style="text-align: left"><code>Optional[int]</code></td><td style="text-align: left"><strong>Optional</strong>. The step or epoch number associated with the saved model.</td></tr>
-<tr><td style="text-align: left"><code>timestamp</code></td><td style="text-align: left"><code>Optional[int]</code></td><td style="text-align: left"><strong>Optional</strong>. The timestamp associated with the saved model.</td></tr>
+<tr><td style="text-align: left"><code>other_attrs</code></td><td style="text-align: left"><code>Optional[dict]</code></td><td style="text-align: left"><strong>Optional</strong>. Extra PROV attributes to attach to the entity.</td></tr>
 </tbody></table>
 </div>
-<p>This function saves the model's state dictionary to a specified directory and logs the saved model file as an artifact for provenance tracking. It ensures that the directory for saving the model exists, creates it if necessary, and uses the <code>torch.save</code> method to save the model. It then logs the saved model file using <code>log_artifact</code>, associating it with the given context and optional step number. 
-If <code>save_model_version</code> is called several times, yProv4ML creates an incremental id for each model variation, and saves all in a sub-directory. </p>
+<p>This function saves the model's state dictionary to a specified directory and logs the saved model file as an artifact for provenance tracking. It then logs the saved model file using <code>log_artifact</code>.</p>
 <h2 id="log-datasets"><a class="header" href="#log-datasets">Log Datasets</a></h2>
 <p>yProv4ML offers helper functions to log information and stats on specific datasets.</p>
-<pre><code class="language-python">prov4ml.log_dataset(
+<pre><code class="language-python">yprov4ml.log_dataset(
+    dataset_label : str, 
     dataset : Union[DataLoader, Subset, Dataset], 
-    label : str
+    is_input_to : Optional[str] = None, 
+    is_output_to : Optional[str] = None, 
+    log_dataset_info : bool = True, 
+    other_attrs : dict = {}
 )
 </code></pre>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>dataset_label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. The label of the dataset</td></tr>
 <tr><td style="text-align: left"><code>dataset</code></td><td style="text-align: left"><code>Union[DataLoader, Subset, Dataset]</code></td><td style="text-align: left"><strong>Required</strong>. The dataset to be logged</td></tr>
-<tr><td style="text-align: left"><code>label</code></td><td style="text-align: left"><code>string</code></td><td style="text-align: left"><strong>Required</strong>. The label of the dataset</td></tr>
+<tr><td style="text-align: left"><code>is_input_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that uses the dataset as input</td></tr>
+<tr><td style="text-align: left"><code>is_output_to</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><strong>Optional</strong>. Activity that produces the dataset</td></tr>
+<tr><td style="text-align: left"><code>log_dataset_info</code></td><td style="text-align: left"><code>bool</code></td><td style="text-align: left"><strong>Optional</strong>. Whether to log the dataset information</td></tr>
+<tr><td style="text-align: left"><code>other_attrs</code></td><td style="text-align: left"><code>dict</code></td><td style="text-align: left"><strong>Optional</strong>. Extra PROV attributes to attach to the dataset entity</td></tr>
 </tbody></table>
 </div>
 <p>The function logs the dataset in the current experiment. The dataset can be a DataLoader, a Subset, or a Dataset class from pytorch.
-Parameters which are logged include batch size, number of workers, whether the dataset is shuffled, the number of batches and the number of total samples. </p>
-<div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+A SHA-256 checksum of the dataset is always recorded. Parameters which are logged include batch size, number of workers, whether the dataset is shuffled, the number of batches and the number of total samples. </p>
+<h1 id="logging-through-wrappers"><a class="header" href="#logging-through-wrappers">Logging through Wrappers</a></h1>
+<p>yProv4ML offers helper wrappers to log information automatically. </p>
+<div style="display: flex; align-items: center; background-color: #cc3300; color: #333; border: 5px solid #cc3300; font-weight: bold; border-radius: 5px; position: relative;">
+    <span style="position: absolute; left: 10px; font-size: 20px;">‼</span>
+    <span style="margin-left: 35px; padding: 5px; background-color: white; border-radius: 5px; width: 100%">These are only supported for PyTorch objects.  </span>
+</div>
+<h2 id="provenancetrackedfunction"><a class="header" href="#provenancetrackedfunction">ProvenanceTrackedFunction</a></h2>
+<pre><code class="language-python">class ProvenanceTrackedFunction:
+    def __init__(self, 
+        func : Any, 
+        is_input_to : Optional[str] = None, 
+        is_output_to : Optional[str] = None
+    )
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Default</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left">func</td><td style="text-align: left">Any</td><td style="text-align: left">Required</td><td style="text-align: left">The target callable function or object to wrap (e.g., PyTorch loss function or metric evaluator).</td></tr>
+<tr><td style="text-align: left">is_input_to</td><td style="text-align: left">Optional[str]</td><td style="text-align: left">None</td><td style="text-align: left">Activity the call is an input to; defaults to the wrapped object's type name.</td></tr>
+<tr><td style="text-align: left">is_output_to</td><td style="text-align: left">Optional[str]</td><td style="text-align: left">None</td><td style="text-align: left">Activity or tool that produces the output.</td></tr>
+</tbody></table>
+</div>
+<h2 id="weightdistributiontrackedmodel"><a class="header" href="#weightdistributiontrackedmodel">WeightDistributionTrackedModel</a></h2>
+<pre><code class="language-python">class WeightDistributionTrackedModel(nn.Module):
+    def __init__(self, 
+        model_label : str, 
+        model : Any, 
+        is_input_to : Optional[str] = None, 
+        is_output_to : Optional[str] = None, 
+        chunk_size : int = 64
+    )
+</code></pre>
+<p>Tracks per-layer weight statistics per epoch. Arguments follow the same convention as the other 4.0 logging calls.</p>
+<h2 id="provenancetrackedmodel"><a class="header" href="#provenancetrackedmodel">ProvenanceTrackedModel</a></h2>
+<pre><code class="language-python">class ProvenanceTrackedModel(nn.Module):
+    def __init__(self, 
+        model_label : str, 
+        model : Any, 
+        context : Optional[str] = None, 
+        chunk_size : int = 64
+    )
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th style="text-align: left">Parameter</th><th style="text-align: left">Type</th><th style="text-align: left">Default</th><th style="text-align: left">Description</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>model_label</code></td><td style="text-align: left"><code>str</code></td><td style="text-align: left"><em>Required</em></td><td style="text-align: left">Label identifier for the model. Used as the output Zarr dataset name (<code>&lt;model_label&gt;.zarr</code>).</td></tr>
+<tr><td style="text-align: left"><code>model</code></td><td style="text-align: left"><code>Any</code> (<code>nn.Module</code>)</td><td style="text-align: left"><em>Required</em></td><td style="text-align: left">The underlying PyTorch model instance to track.</td></tr>
+<tr><td style="text-align: left"><code>context</code></td><td style="text-align: left"><code>Optional[str]</code></td><td style="text-align: left"><code>None</code></td><td style="text-align: left">Optional execution context (e.g. stage or step name) associated with provenance tracking.</td></tr>
+<tr><td style="text-align: left"><code>chunk_size</code></td><td style="text-align: left"><code>int</code></td><td style="text-align: left"><code>64</code></td><td style="text-align: left">Zarr chunk dimension along the batch axis for layer datasets.</td></tr>
+</tbody></table>
+</div><div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
     <a href="prov_graph.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
     <a href="prov_collection.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">Next →</a>
@@ -288,7 +315,7 @@ Parameters which are logged include batch size, number of workers, whether the d
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next" href="prov_collection.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next" href="metrics.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -302,29 +329,13 @@ Parameters which are logged include batch size, number of workers, whether the d
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next" href="prov_collection.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next" href="metrics.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

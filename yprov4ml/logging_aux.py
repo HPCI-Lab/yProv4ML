@@ -207,10 +207,12 @@ def log_dataset(
         dataset : Union[DataLoader, Subset, Dataset], 
         is_input_to : Optional[str] = None, 
         is_output_to : Optional[str] = None, 
-        log_dataset_info : bool = True, 
-        other_attrs: dict = {}
-        ): 
+        log_dataset_info : bool = True,
+        other_attrs: Optional[dict] = None
+        ):
 
+    if other_attrs is None:
+        other_attrs = {}
     other_attrs[f"{PROV4ML_DATA.yProv_PREFIX}:checksum"] = compute_dataset_checksum(dataset)
     e = log_artifact(dataset_label, "", is_input_to=is_input_to, is_model=False, is_output_to=is_output_to, other_attrs=other_attrs)
     
@@ -226,7 +228,7 @@ def log_dataset(
             f"{PROV4ML_DATA.yProv_PREFIX}:datasetStatShuffle": isinstance(dl.sampler, RandomSampler), 
             f"{PROV4ML_DATA.yProv_PREFIX}:datasetStatTotalSteps": len(dl), 
             f"{PROV4ML_DATA.yProv_PREFIX}:datasetStatTotalSamples": len(dataset) * dl.batch_size,
-            f"{PROV4ML_DATA.yProv_PREFIX}:datasetStatTotalBatches": len(dataset), 
+            f"{PROV4ML_DATA.yProv_PREFIX}:datasetStatTotalBatches": len(dl), 
         }
         e.add_attributes(attrs)
 

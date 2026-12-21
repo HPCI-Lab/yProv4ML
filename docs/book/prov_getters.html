@@ -84,7 +84,7 @@
 
         <nav id="sidebar" class="sidebar" aria-label="Table of contents">
             <div class="sidebar-scrollbox">
-                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">4.</strong> Provenance Graph</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">5.</strong> Logging</a></li><li class="chapter-item expanded "><a href="prov_collection.html"><strong aria-hidden="true">6.</strong> Prov Collection</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="carbon.html"><strong aria-hidden="true">7.1.</strong> Carbon Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li><li class="chapter-item expanded "><a href="registering_metrics.html"><strong aria-hidden="true">7.4.</strong> Registering Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_viewer.html"><strong aria-hidden="true">9.</strong> Provenance Viewer</a></li><li class="chapter-item expanded "><a href="prov_getters.html" class="active"><strong aria-hidden="true">10.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">11.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">11.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">11.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">11.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="prov_getters_example.html"><strong aria-hidden="true">11.4.</strong> Viewing Data</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">11.5.</strong> Reproducible Example</a></li></ol></li></ol>
+                <ol class="chapter"><li class="chapter-item expanded "><a href="index.html"><strong aria-hidden="true">1.</strong> Introduction</a></li><li class="chapter-item expanded "><a href="installation.html"><strong aria-hidden="true">2.</strong> Installation</a></li><li class="chapter-item expanded "><a href="setup.html"><strong aria-hidden="true">3.</strong> Setup</a></li><li class="chapter-item expanded "><a href="ontology.html"><strong aria-hidden="true">4.</strong> Ontology</a></li><li class="chapter-item expanded "><a href="prov_graph.html"><strong aria-hidden="true">5.</strong> Provenance Graphs and Cards</a></li><li class="chapter-item expanded "><a href="logging.html"><strong aria-hidden="true">6.</strong> Logging</a></li><li class="chapter-item expanded "><a href="metrics.html"><strong aria-hidden="true">7.</strong> Metrics</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="custom_metrics.html"><strong aria-hidden="true">7.1.</strong> Custom Metrics</a></li><li class="chapter-item expanded "><a href="system.html"><strong aria-hidden="true">7.2.</strong> System Metrics</a></li><li class="chapter-item expanded "><a href="time.html"><strong aria-hidden="true">7.3.</strong> Time Metrics</a></li></ol></li><li class="chapter-item expanded "><a href="reproducibility.html"><strong aria-hidden="true">8.</strong> Reproducibility</a></li><li class="chapter-item expanded "><a href="prov_getters.html" class="active"><strong aria-hidden="true">9.</strong> Get Data from Provenance Files</a></li><li class="chapter-item expanded "><a href="examples.html"><strong aria-hidden="true">10.</strong> Examples</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="usage_pytorch.html"><strong aria-hidden="true">10.1.</strong> Usage with PyTorch</a></li><li class="chapter-item expanded "><a href="usage_lightning.html"><strong aria-hidden="true">10.2.</strong> Usage with Lightning</a></li><li class="chapter-item expanded "><a href="usage_itwinAI_logger.html"><strong aria-hidden="true">10.3.</strong> Usage with ItwinAI Logger</a></li><li class="chapter-item expanded "><a href="reproducible_example.html"><strong aria-hidden="true">10.4.</strong> Reproducible Example</a></li></ol></li><li class="chapter-item expanded "><a href="testing.html"><strong aria-hidden="true">11.</strong> Testing</a></li></ol>
             </div>
             <div id="sidebar-resize-handle" class="sidebar-resize-handle"></div>
         </nav>
@@ -145,12 +145,12 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="get-data-from-provenance-files"><a class="header" href="#get-data-from-provenance-files">Get Data from Provenance Files</a></h1>
-<p>yProv4ml offers a set of directives to easilyy extract the information logged from the provenance.json file. </p>
+                        <h1 id="querying-from-provenance-files"><a class="header" href="#querying-from-provenance-files">Querying from Provenance Files</a></h1>
+<p>yProv4ml offers a set of directives to easily extract the information logged from the provenance.json file. </p>
 <div style="display: flex; align-items: center; background-color: #ffcc00; color: #333; border: 5px solid #ffcc00; font-weight: bold; border-radius: 5px; position: relative;">
     <span style="position: absolute; left: 10px; font-size: 20px;">⚠</span>
     <span style="margin-left: 55px; padding: 5px; background-color: white; border-radius: 5px; width:100%">
-    All these functions expect the data to be passed to be a pandas.DataFrame. When using a provenance json file coming from yProv4ML, this can be easily obtained following the example below. 
+    All these functions expect the data to be passed to be a dictionary (json file opened in python). When using a provenance json file coming from yProv4ML, this can be easily obtained following the example below. 
     </span>
 </div>
 <div style="display: flex; align-items: center; margin: 20px 0;">
@@ -158,70 +158,80 @@
     <span style="background: white; padding: 0 10px; font-weight: bold; color: #009B77;">Example:</span>
     <hr style="flex-grow: 1; border: 2px solid #009B77; margin: 0;">
 </div>
-<pre><code class="language-python">import json
+<pre><code class="language-python">from yprov4ml.getters import (
+    list_activities, 
+    list_entities, 
+    get_parameter, 
+    list_parameters,
+    list_metrics, 
+    list_metric_paths, 
+    get_metric, 
+    list_runs_in_proj, 
+    list_provjson_in_proj
+)
+
+import json
 data = json.load(open(path_to_prov_json))     
 </code></pre>
 <hr style="border: 2px solid #009B77; margin: 20px 0;">
-<h3 id="utility-functions"><a class="header" href="#utility-functions">Utility Functions</a></h3>
-<pre><code class="language-python">def get_metrics(data : pd.DataFrame, keyword : Optional[str] = None) -&gt; List[str]
+### Utility Functions
+<h4 id="listing-functions"><a class="header" href="#listing-functions">Listing Functions</a></h4>
+<pre><code class="language-python">def list_activities(source : dict | str) -&gt; list[str]
+def list_entities(source : dict | str, entity_type: str | None = None) -&gt; list[str]
 </code></pre>
-<p>The <code>get_metrics</code> function retrieves all available metrics from the provided provjson file. If a keyword is specified, it filters the results to include only metrics that match the keyword.</p>
-<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>data</code></td><td><code>pd.DataFrame</code></td><td>Required</td><td>The dataset containing metrics.</td></tr>
-<tr><td><code>keyword</code></td><td><code>Optional[str]</code></td><td><code>None</code></td><td>If provided, filters the metrics to only those containing this keyword.</td></tr>
-</tbody></table>
-</div>
-<pre><code class="language-python">def get_metric(
-    data : pd.DataFrame, 
-    metric : str, 
-    time_in_sec : bool = False, 
-    time_incremental : bool = False, 
-    sort_by : Optional[str] = None, 
-    start_at : Optional[int] = None,
-    end_at : Optional[int] = None
-) -&gt; pd.DataFrame
-</code></pre>
-<p>The <code>get_metric</code> function extracts a specific metric from the dataset, with additional options for formatting and filtering:</p>
 <ul>
-<li>It allows conversion of time-based metrics to seconds.</li>
-<li>It can return time-incremental values instead of absolute values.</li>
-<li>Sorting and range selection (start and end points) can be applied.</li>
+<li><strong><code>list_activities</code></strong>: Retrieves a list of all activity names stored in the provenance document.</li>
+<li><strong><code>list_entities</code></strong>: Retrieves a list of entity names from the provenance document. Can be filtered by passing an explicit <code>entity_type</code> (e.g., <code>&quot;provml:Metric&quot;</code>).</li>
 </ul>
+<hr />
+<h4 id="parameter-retrieval"><a class="header" href="#parameter-retrieval">Parameter Retrieval</a></h4>
+<pre><code class="language-python">def get_parameter(source : dict | str, name: str, param: str, unwrap: bool = True) -&gt; Any
+</code></pre>
+<p>Retrieves a single parameter value associated with a specified activity or entity key name.</p>
 <div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>data</code></td><td><code>pd.DataFrame</code></td><td>Required</td><td>The dataset containing metrics.</td></tr>
-<tr><td><code>metric</code></td><td><code>str</code></td><td>Required</td><td>The specific metric to retrieve.</td></tr>
-<tr><td><code>time_in_sec</code></td><td><code>bool</code></td><td><code>False</code></td><td>If <code>True</code>, converts time-based metrics to seconds.</td></tr>
-<tr><td><code>time_incremental</code></td><td><code>bool</code></td><td><code>False</code></td><td>If <code>True</code>, returns incremental values instead of absolute values.</td></tr>
-<tr><td><code>sort_by</code></td><td><code>Optional[str]</code></td><td><code>None</code></td><td>Sorts the metric values by the specified column.</td></tr>
-<tr><td><code>start_at</code></td><td><code>Optional[int]</code></td><td><code>None</code></td><td>Filters data to start at this index.</td></tr>
-<tr><td><code>end_at</code></td><td><code>Optional[int]</code></td><td><code>None</code></td><td>Filters data to end at this index.</td></tr>
+<tr><td><code>source</code></td><td><code>dict \| str</code></td><td><em>Required</em></td><td>Loaded PROV dictionary or file path.</td></tr>
+<tr><td><code>name</code></td><td><code>str</code></td><td><em>Required</em></td><td>Name of the activity or entity.</td></tr>
+<tr><td><code>param</code></td><td><code>str</code></td><td><em>Required</em></td><td>Specific attribute or parameter key to extract.</td></tr>
+<tr><td><code>unwrap</code></td><td><code>bool</code></td><td><code>True</code></td><td>Automatically unwraps PROV typed-literals into native Python values.</td></tr>
 </tbody></table>
 </div>
-<p>The return value for this function is a dataframe containing the following columns: </p>
+<pre><code class="language-python">def list_parameters(data : dict | str, name: str | None = None, unwrap: bool = True) -&gt; dict[str, Any]
+</code></pre>
+<p>Retrieves a dictionary of key-value parameters. If <code>name</code> is omitted, it aggregates parameters across all entities and activities in the file.</p>
+<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>data</code></td><td><code>dict \| str</code></td><td><em>Required</em></td><td>Loaded PROV dictionary or file path.</td></tr>
+<tr><td><code>name</code></td><td><code>str \| None</code></td><td><code>None</code></td><td>Target activity/entity name. If <code>None</code>, extracts all available parameters.</td></tr>
+<tr><td><code>unwrap</code></td><td><code>bool</code></td><td><code>True</code></td><td>Automatically unwraps PROV typed-literals into native Python values.</td></tr>
+</tbody></table>
+</div>
+<hr />
+<h4 id="metric-management"><a class="header" href="#metric-management">Metric Management</a></h4>
+<pre><code class="language-python">def list_metrics(data : dict | str, context: str | None = None, source: str | None = None) -&gt; pd.DataFrame
+</code></pre>
+<p>Summarizes all metric entities recorded in the provenance JSON into a single Pandas DataFrame with metadata columns (<code>label</code>, <code>context</code>, <code>source</code>, <code>csv_path</code>).</p>
+<pre><code class="language-python">def list_metric_paths(data : dict | str, context: str | None = None, source : str | None = None, file_type : str | None = None) -&gt; dict[str, str]
+</code></pre>
+<p>Returns a dictionary mapping metric entity identifiers to their underlying dataset file paths.</p>
+<pre><code class="language-python">def get_metric(data : dict | str, name: str | None = None, context: str | None = None, source : str | None = None)
+</code></pre>
+<p>Fetches and automatically loads the data object for a metric (named in the format <code>{name}_{context}_{source}</code>) using the appropriate reader.</p>
+<hr />
+<h4 id="project-helpers"><a class="header" href="#project-helpers">Project Helpers</a></h4>
+<pre><code class="language-python">def list_runs_in_proj(path: str | Path) -&gt; list[Path]
+def list_provjson_in_proj(path : str | Path) -&gt; list[Path]
+</code></pre>
 <ul>
-<li><code>value</code>: contains the metric items </li>
-<li><code>epoch</code>: contains the corresponding epochs</li>
-<li><code>time</code>: contains the corresponding time steps</li>
+<li><strong><code>list_runs_in_proj</code></strong>: Returns paths to all run subdirectories found within a given project folder.</li>
+<li><strong><code>list_provjson_in_proj</code></strong>: Searches across run directories to locate all available <code>.json</code> provenance files.</li>
 </ul>
-<pre><code class="language-python">def get_param(data : pd.DataFrame, param : str) -&gt; Any
-</code></pre>
-<p>Retrieves a single value corresponding to the given param.
-This function is useful when the parameter is expected to have a unique value and the label exactly matches in the prov json file.</p>
-<pre><code class="language-python">def get_params(data : pd.DataFrame, param : str) -&gt; List[Any]
-</code></pre>
-<p>Retrieves a list of values for the given param.
-This is useful when multiple values exist for the parameter (for example when marked with an incremental ID) in the provenance json file, allowing further analysis or aggregation.</p>
-<div class="table-wrapper"><table><thead><tr><th>Parameter</th><th>Type</th><th>Return Type</th><th>Description</th></tr></thead><tbody>
-<tr><td><code>data</code></td><td><code>pd.DataFrame</code></td><td>-</td><td>The dataset containing parameters.</td></tr>
-<tr><td><code>param</code></td><td><code>str</code></td><td>-</td><td>The specific parameter to retrieve.</td></tr>
-</tbody></table>
+<div style="display: flex; align-items: center; background-color: #ffcc00; color: #333; border: 5px solid #ffcc00; font-weight: bold; border-radius: 5px; position: relative;">
+    <span style="position: absolute; left: 10px; font-size: 20px;">⚠</span>
+    <span style="margin-left: 55px; padding: 5px; background-color: white; border-radius: 5px; width:100%">
+    Viewing metrics data depends on the way it is saved in the experiment. 
+    - If `"csv"` is used, we suggest opening it with [pandas](https://pandas.pydata.org/)
+    - If `"zarr"` or `"netcdf"` are used, then either [xarray](https://docs.xarray.dev/en/stable/index.html) or an ad-hoc library ([zarr-python](https://zarr.readthedocs.io/en/stable/) and [netcdf4](https://pypi.org/project/netCDF4/)) can be used. 
+    </span>
 </div>
-<p>Let me know if you need further clarification! 🚀</p>
-<p>More utility functions are also available: </p>
-<pre><code class="language-python">def get_avg_metric(data, metric) -&gt; pd.DataFrame: ...
-def get_sum_metric(data, metric) -&gt; pd.DataFrame: ...
-def get_metric_time(data, metric, time_in_sec=False) -&gt; pd.DataFrame: ...
-</code></pre>
 <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
     <a href="prov_viewer.html" style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">← Prev</a>
     <a href="." style="text-decoration: none; background-color: #006269; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; transition: 0.3s;">🏠 Home</a>
@@ -231,7 +241,7 @@ def get_metric_time(data, metric, time_in_sec=False) -&gt; pd.DataFrame: ...
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="prov_viewer.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="reproducibility.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
@@ -245,7 +255,7 @@ def get_metric_time(data, metric, time_in_sec=False) -&gt; pd.DataFrame: ...
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="prov_viewer.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="reproducibility.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
@@ -256,22 +266,6 @@ def get_metric_time(data, metric, time_in_sec=False) -&gt; pd.DataFrame: ...
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 

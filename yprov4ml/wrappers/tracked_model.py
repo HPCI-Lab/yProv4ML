@@ -1,6 +1,7 @@
 import torch.nn as nn
 import zarr
 import numpy as np
+import os
 import threading
 import queue
 import atexit
@@ -36,17 +37,25 @@ class ZarrWriterThread(threading.Thread):
 
             items.append(item)
 
+            sentinel = False
             while not self.queue.empty():
                 try:
-                    items.append(self.queue.get_nowait())
+                    nxt = self.queue.get_nowait()
                 except queue.Empty:
                     break
+                if nxt is None:
+                    sentinel = True
+                    break
+                items.append(nxt)
 
             # Now batch process
             for name, inp, out in items:
                 inp = inp.to("cpu").numpy().astype(ENCODING)
                 out = out.to("cpu").numpy().astype(ENCODING)
                 self.wrapper._buffer_numpy(name, inp, out)
+
+            if sentinel:
+                break
 
 class ProvenanceTrackedModel(nn.Module):
     def __init__(self, model_label : str, model : Any, context : Optional[str] = None, chunk_size : int = 64):
@@ -63,6 +72,7 @@ class ProvenanceTrackedModel(nn.Module):
         self.writer = ZarrWriterThread(self)
         self.writer_ptr = {}
         self.initial_size = ARR_SIZE
+        self._closed = False
 
         self._register_hooks()
 
@@ -130,6 +140,32 @@ class ProvenanceTrackedModel(nn.Module):
     def forward(self, x):
         return self.model(x)
 
-    def close(self): 
-        PROV4ML_DATA.add_artifact(self.model_name, self.model_path, context=self.context, source="yProv4ML", is_model=False)
-        shutil.rmtree(self.model_path)
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+
+        try:
+            self.writer.queue.put(None)
+            self.writer.join(timeout=5)
+        except Exception:
+            pass
+
+        for handle in self.handles:
+            try:
+                handle.remove()
+            except Exception:
+                pass
+
+        try:
+            PROV4ML_DATA.add_artifact(
+                self.model_name, self.model_path,
+                is_output_to=self.context,
+                attributes={"source": "yProv4ML"},
+                is_model=False,
+            )
+        except Exception:
+            pass
+
+        if os.path.exists(self.model_path):
+            shutil.rmtree(self.model_path)
